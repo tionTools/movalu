@@ -35,3 +35,7 @@ __screenshots__/
 
 # Vite
 *.timestamp-*-*.mjs
+
+# Storybook
+storybook-static
+*storybook.log

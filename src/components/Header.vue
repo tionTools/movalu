@@ -3,6 +3,7 @@ import MouseWatchToggle from '@/components/mouse/MouseWatchToggle.vue'
 import AuthPanel from '@/components/AuthPanel.vue'
 import Presence from '@/components/Presence.vue'
 import Votes from '@/components/Votes.vue'
+import ThemeToggle from '@/components/theme/ThemeToggle.vue'
 </script>
 
 <template>
@@ -11,5 +12,6 @@ import Votes from '@/components/Votes.vue'
     <MouseWatchToggle />
     <Presence />
     <Votes target="header-votes" />
+    <ThemeToggle />
   </header>
 </template>

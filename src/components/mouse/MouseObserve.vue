@@ -9,7 +9,7 @@ const socketStore = useSocketStore()
 const mouseStore = useMouseStore()
 const { users, watching } = storeToRefs(mouseStore)
 
-const isConnected = computed(() => socketStore.connected && watching)
+const isConnected = computed(() => socketStore.connected && watching.value)
 
 const windowFocus = useWindowFocus()
 const { x, y } = useMouse({ touch: false })
@@ -28,15 +28,16 @@ watch([x, y], throttleFn)
   <div class="static overflow-hidden">
     <slot />
 
-    <div
-      v-if="isConnected"
-      v-for="user in users"
-      :key="user.id"
-      class="cursor-dot"
-      :style="{
-        transform: `translate3d(${user.position.x}px, ${user.position.y}px, 0)`,
-      }"
-    ></div>
+    <template v-if="isConnected">
+      <div
+        v-for="user in users"
+        :key="user.id"
+        class="cursor-dot"
+        :style="{
+          transform: `translate3d(${user.position.x}px, ${user.position.y}px, 0)`,
+        }"
+      ></div>
+    </template>
 
     <div v-if="isConnected" class="fixed bg-gray-300 bottom-0 left-0 pointer-events-none">
       <pre>x: {{ x }}, y:{{ y }}</pre>

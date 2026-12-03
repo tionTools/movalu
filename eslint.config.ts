@@ -23,4 +23,59 @@ export default defineConfigWithVueTs(
   ...pluginOxlint.buildFromOxlintConfigFile('.oxlintrc.json'),
 
   skipFormatting,
+
+  {
+    name: 'app/layer-ui',
+    files: ['src/components/ui/**/*.{ts,vue}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              regex: '^@/(?!components/ui(/|$)|lib(/|$))',
+              message: 'components/ui is presentation-only: import from @/components/ui and @/lib only.',
+            },
+            {
+              regex: '^(\\.\\./){2,}',
+              message: 'Import other components/ui folders through their barrel (@/components/ui/<name>).',
+            },
+            {
+              group: ['pinia', 'socket.io-client', 'xior', '@movalution/contracts'],
+              message: 'components/ui is presentation-only: data, sockets and stores belong outside it.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+
+  {
+    name: 'app/layer-lib',
+    files: ['src/lib/**/*.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              regex: '^@/(?!lib(/|$))',
+              message: 'lib is app-independent: import only libraries and @/lib.',
+            },
+            {
+              regex: '^\\.\\./',
+              message: 'Import from lib as @/lib/…, not ../.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+
+  {
+    // shadcn-vue kit components are single words (Button, Input, Dialog).
+    rules: {
+      'vue/multi-word-component-names': 'off',
+    },
+  },
 )
