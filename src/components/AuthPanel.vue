@@ -1,12 +1,9 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
 import { useAuthStore } from '@/stores/auth'
-import { useSocketStore } from '@/stores/socket'
 
 const authStore = useAuthStore()
-const { error, pending } = storeToRefs(authStore)
-const socketStore = useSocketStore()
-const { isAuthorized: socketIsAuthorized } = storeToRefs(socketStore)
+const { error, pending, authorized } = storeToRefs(authStore)
 </script>
 
 <template>
@@ -17,14 +14,14 @@ const { isAuthorized: socketIsAuthorized } = storeToRefs(socketStore)
     <p v-if="error">Error: {{ error }}</p>
 
     <button
-      v-if="!socketIsAuthorized"
+      v-if="authorized === false"
       type="button"
       :disabled="pending"
       @click="authStore.login('token')"
     >
       {{ pending ? 'Logging in...' : 'Login' }}
     </button>
-    <button v-if="socketIsAuthorized" type="button" :disabled="pending" @click="authStore.logout()">
+    <button v-if="authorized" type="button" :disabled="pending" @click="authStore.logout()">
       {{ pending ? 'Logging out...' : 'Logout' }}
     </button>
   </div>

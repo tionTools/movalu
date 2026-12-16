@@ -2,11 +2,26 @@ import { ref } from 'vue'
 import { defineStore } from 'pinia'
 import { api } from '@/api'
 import { useSocketStore } from '@/stores/socket'
-import { loginResponseSchema, validationErrorSchema, type LoginInput } from '@movalution/contracts'
+import {
+  loginResponseSchema,
+  meResponseSchema,
+  validationErrorSchema,
+  type LoginInput,
+} from '@movalution/contracts'
 
 export const useAuthStore = defineStore('auth', () => {
   const error = ref<string | null>(null)
   const pending = ref(false)
+  const authorized = ref<boolean | null>(null)
+
+  async function fetchMe() {
+    try {
+      const res = await api.get('me')
+      authorized.value = meResponseSchema.parse(res.data).authorized
+    } catch (e) {
+      error.value = resolveError(e)
+    }
+  }
 
   async function login(token: LoginInput['token']) {
     pending.value = true
@@ -18,6 +33,7 @@ export const useAuthStore = defineStore('auth', () => {
       const data = loginResponseSchema.parse(res.data)
 
       if (data.status === 'ok') {
+        authorized.value = true
         useSocketStore().reconnect()
       } else {
         error.value = 'Authorization failed'
@@ -40,6 +56,7 @@ export const useAuthStore = defineStore('auth', () => {
     try {
       await api.post('logout')
       reset()
+      authorized.value = false
       useSocketStore().reconnect()
     } catch (e) {
       error.value = resolveError(e)
@@ -48,7 +65,7 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
-  return { error, pending, login, reset, logout }
+  return { error, pending, authorized, fetchMe, login, reset, logout }
 })
 
 function resolveError(e: unknown) {

@@ -7,7 +7,6 @@ export const useSocketStore = defineStore('socket', () => {
   const socket = shallowRef<AppSocket | null>(null)
   const connected = ref(false)
   const connectError = ref<string | null>(null)
-  const isAuthorized = ref(false)
 
   const connectedListeners = new Set<(socket: AppSocket) => void>()
   const disconnectedListeners = new Set<() => void>()
@@ -37,7 +36,6 @@ export const useSocketStore = defineStore('socket', () => {
     s.on('connect', () => {
       connected.value = true
       connectError.value = null
-      isAuthorized.value = true
     })
     s.on('disconnect', () => {
       connected.value = false
@@ -46,12 +44,6 @@ export const useSocketStore = defineStore('socket', () => {
     s.on('connect_error', (err) => {
       console.error('Connection error:', err)
       connected.value = false
-
-      const code = (err as Error & { data?: { code?: number } }).data?.code
-      if (code === 401 || code === 403) {
-        isAuthorized.value = false
-        return
-      }
 
       if (s.active) return
       connectError.value = err.message
@@ -63,7 +55,6 @@ export const useSocketStore = defineStore('socket', () => {
     socket.value = null
     connected.value = false
     connectError.value = null
-    isAuthorized.value = false
   }
 
   function reconnect() {
@@ -72,7 +63,6 @@ export const useSocketStore = defineStore('socket', () => {
       return
     }
     connectError.value = null
-    isAuthorized.value = false
     socket.value.disconnect()
     socket.value.connect()
   }
@@ -81,7 +71,6 @@ export const useSocketStore = defineStore('socket', () => {
     socket,
     connected,
     connectError,
-    isAuthorized,
     onConnected,
     onDisconnected,
     connect,

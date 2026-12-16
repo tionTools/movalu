@@ -50,8 +50,9 @@ commands serve the latest version, which may differ from the pinned one.
   on unmount. Pages under `DefaultLayout` (404) have none.
 - `AlphabetLetter` shows vote counts by the user's decision, but the server sends none yet. Don't
   invent counts in the app or rules for what wins: the community decides.
-- `src/components/Votes.vue` emits `vote:cast` for its `target`, fire-and-forget: the server sends
-  no ack and no result, so the UI shows none.
+- `src/components/Votes.vue` sends `vote:cast` for its `target` with `emitWithAck` under a 5 s
+  `timeout` (an outdated server never answers) and parses the reply with `voteResultSchema`:
+  `401` asks the visitor to log in; any other failure or a timeout shows an error.
 - **Icons are `@lucide/vue`** components, imported one by one and sized with Tailwind. Find names
   with `grep -i "@component @name.*<keyword>" node_modules/@lucide/vue/dist/lucide-vue.d.ts`.
 - A scoped `<style>` that uses `@apply` needs `@reference "tailwindcss";` first

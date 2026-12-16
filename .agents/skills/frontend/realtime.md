@@ -16,8 +16,9 @@ Paths are under `src`.
 - The token lives only in the server's httpOnly `token` cookie; the frontend never sees it.
 - After login or logout, call `socketStore.reconnect()`: the handshake is the only moment the
   cookie reaches the socket server.
-- Unauthorized arrives as `connect_error` with `data.code` 401/403 and sets
-  `isAuthorized = false` (the server's auth middleware sets `data.code = 401`). Any other connection error lands in
+- Everyone connects, guests included (they count as online). **The login state is
+  `authStore.authorized`**, from `GET /me` (`fetchMe()` at start in `MainLayout`; set directly on
+  login and logout) — never inferred from the socket connecting. A connection error lands in
   `connectError` once the client stops retrying.
 - The login button sends a hard-coded token: there is no real authentication yet. Ask before
   building on any notion of user identity — the server identifies users by `socket.id`.
