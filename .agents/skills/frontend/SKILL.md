@@ -1,0 +1,59 @@
+---
+name: frontend
+description: Use for any change in the frontend (movalu) — a page, layout, component, the UI kit (button, input, dialog, shadcn-vue, reka-ui), colours, fonts, light/dark theme, Pinia store, router entry, socket event handling, an HTTP call, login/logout, the online counter, the shared cursors overlay, the voting buttons, Tailwind styling, or the frontend's .env.
+---
+
+Vue 3 + Pinia (setup stores) + vue-router + Tailwind 4 + `@vueuse/core`; `@` is `src`.
+
+**Phones and desktop.** Every screen works at phone width and on desktop; check both before
+calling UI work done.
+
+## Reference files
+
+| File | Read before |
+| --- | --- |
+| [ui-kit.md](ui-kit.md) | any component or markup: where code lives, the kit, adding or changing a kit component |
+| [theming.md](theming.md) | colours, fonts, tokens, the light/dark scheme, `dark:` classes |
+| [storybook.md](storybook.md) | writing a story, running Storybook |
+| [dialogs.md](dialogs.md) | a dialog, an alert or confirmation, a form in a dialog, unsaved changes |
+| [realtime.md](realtime.md) | any socket event, a new feature store, auth state, the socket lifecycle |
+| [cursors.md](cursors.md) | the shared cursors overlay or its toggle |
+
+## Modern web guidance
+
+Consult the **modern-web-guidance** skill (Google Chrome's, vendored and pinned in
+`skills-lock.json`) for any HTML, CSS or client-side JS change. Where it disagrees with
+this skill, this skill wins. When the user declines a guide, record it here with the reason, so it
+is not proposed again. Prefer reading guides from its `guides/` folder (guide id = file name;
+find one with `grep -ril "<keyword>" .agents/skills/modern-web-guidance/guides`): its `npx`
+commands serve the latest version, which may differ from the pinned one.
+
+## Must-knows
+
+- **No comments inside `<template>` or at the SFC root**; they go in `<script setup>`, next to
+  the code they explain (comment rules: `AGENTS.md` → Comments).
+- **Vue is overridden to the `rc` channel** in `pnpm-workspace.yaml` (Vue 3.6 RC). Check
+  APIs against that version; don't remove the overrides without asking. Every `@vue/*` entry there
+  moves together with `vue`.
+- **`VITE_WS_URL` is the base URL for both HTTP and Socket.IO**, so it must be `http(s)://`, never
+  `ws(s)://`. `.env` points at production, `.env.local` overrides it to `http://localhost:4003/`;
+  both are git-ignored.
+- **Wire types and schemas come only from `@movalution/contracts`** (`AGENTS.md` → Backend
+  contracts). The package is published from the server repo; the frontend sees a change only after
+  `pnpm update @movalution/contracts`, committed with `package.json` and `pnpm-lock.yaml`
+  (`pnpm-workspace.yaml` lists it in `minimumReleaseAgeExclude`, so a fresh version installs at
+  once).
+- HTTP goes through `api` (`src/api`, xior with `credentials: 'include'`). Parse every response
+  with its contract schema; turn errors into text the way `resolveError` in `src/stores/auth.ts`
+  does.
+- Only routes under `MainLayout` have a socket: it connects in the layout's setup and disconnects
+  on unmount. Pages under `DefaultLayout` (404) have none.
+- `AlphabetLetter` shows vote counts by the user's decision, but the server sends none yet. Don't
+  invent counts in the app or rules for what wins: the community decides.
+- `src/components/Votes.vue` emits `vote:cast` for its `target`, fire-and-forget: the server sends
+  no ack and no result, so the UI shows none.
+- **Icons are `@lucide/vue`** components, imported one by one and sized with Tailwind. Find names
+  with `grep -i "@component @name.*<keyword>" node_modules/@lucide/vue/dist/lucide-vue.d.ts`.
+- A scoped `<style>` that uses `@apply` needs `@reference "tailwindcss";` first
+  (`src/components/mouse/MouseObserve.vue`).
+- Interface copy follows the manifesto's tone: human, plain, no bureaucratic language.
