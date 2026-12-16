@@ -26,27 +26,13 @@ jobs:
           printf '%s' "$ENV_FILE" > .env
           test -f .env
 
-      - name: 🟢 Setup Node.js 25
-        uses: actions/setup-node@v6
+      - name: 🟢 Setup Node, pnpm and dependencies
+        uses: ./.github/actions/setup
         with:
-          node-version: 25
-
-      - name: 📦 Setup pnpm
-        uses: pnpm/action-setup@v6
-        with:
-          version: 11
+          packages-token: ${{ secrets.PACKAGES_TOKEN }}
 
       - name: 📦 Build project
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.PACKAGES_TOKEN }}
-        run: |
-          corepack enable
-          echo "//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}" >> .npmrc
-          pnpm install --frozen-lockfile
-          # pnpm lint
-          # pnpm prettier
-          # pnpm test
-          pnpm build
+        run: pnpm build
 
       - name: 🏷️ Prepare deployment names
         id: meta
