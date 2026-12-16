@@ -12,7 +12,7 @@ Dependencies point one way: pages → features → `components/<feature>` → `c
   `lib/composables/`). Imports only libraries and `@/lib` (as `@/lib/…`, never `../`).
 - **`src/components/ui/<name>/`** — presentation only: markup, styling, a11y, interaction. Everything
   arrives through props, models and events. No stores, sockets or `api`; types of
-  server data come from `@movalution/contracts` (type imports only).
+  server data come from `@movalution/contracts` (type imports only); static files (images, the logo) from `src/assets/`.
 - **`src/components/<feature>/`** — pieces with app logic (stores, socket, api). They compose `ui`,
   never the reverse.
 - `pages/` only imports and lays out.
@@ -20,7 +20,9 @@ Dependencies point one way: pages → features → `components/<feature>` → `c
 A component that only renders what its props give it belongs in `components/ui/`, even when it is
 Movalution-specific (`components/ui/alphabet/`); it moves to `components/<feature>/` only once it
 reads a store, the socket or `api`. Kit component shape: a kebab-case folder, a
-`class?: HTMLAttributes['class']` prop merged last with `cn()`, a `data-slot` on the root, JSDoc only
+`class?: HTMLAttributes['class']` prop merged last with `cn()`, a `data-slot` on the root,
+**no outer size or placement of its own** (width, height, margin, position — the caller sets them
+through `class`, e.g. a breakpoint-dependent `h-6 md:h-8`; a fixed size only through a `size` variant), JSDoc only
 where the type leaves a contract open (AGENTS.md → Comments).
 
 ESLint enforces the `ui` and `lib` boundaries (`app/layer-ui`, `app/layer-lib` in
@@ -119,3 +121,17 @@ and those who have not moved. Stacked avatars keep the `ring-border-inverted` cu
   `OnlineUsers` toggle) filled with the visitor's `--avatar-*` colour, their `VisitorTag` always
   below it. Positioning stays with the caller (`components/mouse/MouseObserve.vue`).
 
+
+## Logo and AppHeader
+
+- `src/components/ui/logo/` — `src/assets/ua-logo.svg` as an `<img>` (its colours are fixed in the
+  file; its gradient ids would clash if inlined). No size of its own: the caller sets it.
+- `src/components/app-header/AppHeader.vue` — the new site header, built step by step (the old
+  `src/components/Header.vue` stays in the app until it replaces it). Three blocks in a
+  `grid-cols-[1fr_auto_1fr]` inside `container`, so the menu stays centred whatever the sides hold:
+  `#logo` (defaults to `Logo`), `#menu` (in a `<nav>`), `#actions` (login, theme toggle).
+- The whole block is `sticky top-0`: a top bar half the header's height (`h-6`, empty for now)
+  above the header (`h-12`). Scrolling down moves the block up by the bar's height
+  (`-translate-y-6`), so the header stays pinned; scrolling up or reaching the top brings the bar
+  back. Only `transform` moves (no layout shift), animated under `motion-safe:` only. The two
+  heights and the translate change together.

@@ -33,8 +33,9 @@ export default defineConfigWithVueTs(
         {
           patterns: [
             {
-              regex: '^@/(?!components/ui(/|$)|lib(/|$))',
-              message: 'components/ui is presentation-only: import from @/components/ui and @/lib only.',
+              regex: '^@/(?!components/ui(/|$)|lib(/|$)|assets(/|$))',
+              message:
+                'components/ui is presentation-only: import from @/components/ui, @/lib and @/assets only.',
             },
             {
               regex: '^(\\.\\./){2,}',

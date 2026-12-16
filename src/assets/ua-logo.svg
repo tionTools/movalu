@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="48 60 293 139" width="293" height="139" role="img" aria-label="UA">
+  <defs>
+    <linearGradient id="ua-crossing" gradientUnits="userSpaceOnUse" x1="111" y1="100" x2="148.475" y2="140.848">
+      <stop offset="0%" stop-color="#0051c7"/>
+      <stop offset="10.976%" stop-color="#0050c4"/>
+      <stop offset="24.39%" stop-color="#014bba"/>
+      <stop offset="37.805%" stop-color="#0044b2"/>
+      <stop offset="48.78%" stop-color="#013ea0"/>
+      <stop offset="60.976%" stop-color="#003589"/>
+      <stop offset="73.171%" stop-color="#022a73"/>
+      <stop offset="85.366%" stop-color="#00205c"/>
+      <stop offset="100%" stop-color="#001443"/>
+    </linearGradient>
+    <linearGradient id="ua-inner" gradientUnits="userSpaceOnUse" x1="0" y1="91" x2="0" y2="173">
+      <stop offset="0%" stop-color="#02113d"/>
+      <stop offset="21.951%" stop-color="#041544"/>
+      <stop offset="54.878%" stop-color="#051849"/>
+      <stop offset="82.927%" stop-color="#051949"/>
+      <stop offset="100%" stop-color="#031743"/>
+    </linearGradient>
+    <linearGradient id="ua-return" gradientUnits="userSpaceOnUse" x1="185.2" y1="160" x2="228.87" y2="204.98">
+      <stop offset="0%" stop-color="#02154a"/>
+      <stop offset="11.111%" stop-color="#001e5d"/>
+      <stop offset="22.222%" stop-color="#002771"/>
+      <stop offset="34.444%" stop-color="#003080"/>
+      <stop offset="47.778%" stop-color="#013187"/>
+      <stop offset="66.667%" stop-color="#02358b"/>
+      <stop offset="74.444%" stop-color="#013992"/>
+      <stop offset="82.222%" stop-color="#0041a9"/>
+      <stop offset="90%" stop-color="#034cc3"/>
+      <stop offset="100%" stop-color="#0051c9"/>
+    </linearGradient>
+    <linearGradient id="ua-bar" gradientUnits="userSpaceOnUse" x1="0" y1="156" x2="0" y2="171">
+      <stop offset="0%" stop-color="#855b00"/>
+      <stop offset="26.667%" stop-color="#8c6200"/>
+      <stop offset="60%" stop-color="#a07701"/>
+      <stop offset="100%" stop-color="#b38c05"/>
+    </linearGradient>
+    <linearGradient id="ua-foot" gradientUnits="userSpaceOnUse" x1="0" y1="157" x2="0" y2="192">
+      <stop offset="0%" stop-color="#593600"/>
+      <stop offset="20%" stop-color="#704c02"/>
+      <stop offset="54.286%" stop-color="#a47400"/>
+      <stop offset="74.286%" stop-color="#c08d01"/>
+      <stop offset="100%" stop-color="#e5ae02"/>
+    </linearGradient>
+    <linearGradient id="ua-fold" gradientUnits="userSpaceOnUse" x1="270.84" y1="84" x2="314.582" y2="138.24">
+      <stop offset="0%" stop-color="#684500"/>
+      <stop offset="8.108%" stop-color="#7f5b00"/>
+      <stop offset="19.82%" stop-color="#a67802"/>
+      <stop offset="30.631%" stop-color="#c39100"/>
+      <stop offset="41.441%" stop-color="#dda801"/>
+      <stop offset="48.649%" stop-color="#eab301"/>
+      <stop offset="58.559%" stop-color="#f7bd02"/>
+      <stop offset="69.369%" stop-color="#fdc302"/>
+      <stop offset="76.577%" stop-color="#fec601"/>
+      <stop offset="100%" stop-color="#fec601"/>
+    </linearGradient>
+    <linearGradient id="ua-lip" gradientUnits="userSpaceOnUse" x1="0" y1="92" x2="0" y2="198">
+      <stop offset="0%" stop-color="#ffca03"/>
+      <stop offset="51.887%" stop-color="#fbc313"/>
+      <stop offset="83.019%" stop-color="#f5bb0b"/>
+      <stop offset="100%" stop-color="#e4ad0c"/>
+    </linearGradient>
+    <linearGradient id="ua-ribbon" gradientUnits="userSpaceOnUse" x1="150.24" y1="112" x2="262.086" y2="81.801">
+      <stop offset="0%" stop-color="#0051c7"/>
+      <stop offset="8.333%" stop-color="#0151c1"/>
+      <stop offset="16.667%" stop-color="#0859c1"/>
+      <stop offset="25%" stop-color="#0e64c4"/>
+      <stop offset="30.833%" stop-color="#146cc8"/>
+      <stop offset="35.833%" stop-color="#2076bf"/>
+      <stop offset="40%" stop-color="#307db5"/>
+      <stop offset="46.667%" stop-color="#4b889f"/>
+      <stop offset="53.333%" stop-color="#6c9388"/>
+      <stop offset="60%" stop-color="#8fa06c"/>
+      <stop offset="66.667%" stop-color="#abab54"/>
+      <stop offset="73.333%" stop-color="#c5b63b"/>
+      <stop offset="80%" stop-color="#debe24"/>
+      <stop offset="86.667%" stop-color="#f4c50f"/>
+      <stop offset="92.5%" stop-color="#fdca02"/>
+      <stop offset="100%" stop-color="#ffcb02"/>
+    </linearGradient>
+    <linearGradient id="ua-depth" gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="0" y2="198">
+      <stop offset="0%" stop-color="#004fc0" stop-opacity="0"/>
+      <stop offset="27.586%" stop-color="#004dc0" stop-opacity=".65"/>
+      <stop offset="48.276%" stop-color="#004aba" stop-opacity=".82"/>
+      <stop offset="63.793%" stop-color="#0046b3" stop-opacity=".98"/>
+      <stop offset="75.862%" stop-color="#0041ab"/>
+      <stop offset="87.931%" stop-color="#003b99"/>
+      <stop offset="100%" stop-color="#003585"/>
+    </linearGradient>
+    <linearGradient id="ua-gold" gradientUnits="userSpaceOnUse" x1="0" y1="129" x2="0" y2="192">
+      <stop offset="0%" stop-color="#fec601"/>
+      <stop offset="23.81%" stop-color="#ffcd03"/>
+      <stop offset="50.794%" stop-color="#ffce02"/>
+      <stop offset="100%" stop-color="#fec602"/>
+    </linearGradient>
+    <radialGradient id="ua-bend" gradientUnits="userSpaceOnUse" cx="48" cy="161" r="51">
+      <stop offset="0" stop-color="#003da5" stop-opacity=".85"/>
+      <stop offset=".55" stop-color="#003ea7" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#003ea7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#ua-inner)" d="M57 86 L88.96 109 V143.3 C88.96 159.2 95.3 168.55 105.1 168.55 Q108 168.55 111 167.5 L116 179 H57 Z"/>
+  <path fill="url(#ua-crossing)" d="M48.78 62.62 H86.7 C112.5 86.2 140.3 107.15 166.18 124.18 L163 153 L140.08 148.32 C112.7 132 85.3 112.1 60.17 90.46 L59.5 97 H48.78 Z"/>
+  <path fill="url(#ua-return)" d="M175 167.2 L198.6 145.45 C208.1 152.03 216.8 158.22 224.28 162.94 C231.64 167.56 239 169.3 246.1 169.3 C256 169.3 262.5 165.7 269.37 156.56 C256.6 176.6 244.4 188.89 222.42 188.89 C205.56 188.89 194.4 179.23 175 167.2 Z"/>
+  <path fill="url(#ua-bar)" d="M224.28 162.94 Q227.67 159.56 229.74 156.56 L231 155 H270.2 L269.37 156.56 C262.5 165.7 256 170.15 246.1 170.15 Q235.7 170.15 224.28 162.94 Z"/>
+  <path fill="url(#ua-foot)" d="M292.84 155 L325 154 L339.86 191.98 H303.41 Z"/>
+  <path fill="url(#ua-fold)" d="M267.3 83.3 C273.35 88.3 274.43 96.13 284.63 129 L286.1 134 H322.44 L309.34 90.4 C306.2 80.7 298 71 285 71 Q273.5 71 267.3 83.3 Z"/>
+  <path fill="url(#ua-gold)" d="M242.68 129 H320.93 L339.86 191.98 C328.84 163.4 303.85 156.56 276.25 156.56 H229.74 Z"/>
+  <path fill="url(#ua-lip)" d="M104 197.24 C149.47 200.88 183.67 170.09 219.55 131.7 C250.97 98.08 251.94 94.05 267.30 83.30 L268 79 L256 80 L156 166 L100 189 Z"/>
+  <path fill="url(#ua-ribbon)" d="M48.78 83 H60.17 V148.5 C60.17 165.4 69.75 173.55 84.56 173.55 C106.6 173.55 123.94 163.59 166.01 124.05 C209.58 83.1 234.27 60.94 265.14 60.94 C289.52 60.94 303.27 70.17 309.34 90.4 C304.85 80.66 297.25 74.56 288.02 74.56 C281.53 74.56 274.68 78.14 267.3 83.3 C248.7 96.3 229.4 117.33 218.7 128.06 C180.8 165.16 144.35 197.26 102.59 197.26 C80.51 197.26 48.78 186.06 48.78 151.8 Z"/>
+  <path fill="url(#ua-depth)" d="M48.78 139 H60.17 V148.5 C60.17 165.4 69.75 173.55 84.56 173.55 C106.6 173.55 123.94 163.59 166.01 124.05 L218.7 128.06 C180.8 165.16 144.35 197.26 102.59 197.26 C80.51 197.26 48.78 186.06 48.78 151.8 Z"/>
+  <path fill="url(#ua-bend)" d="M48.78 107 H60.17 V148.5 C60.17 165.4 69.75 173.55 84.56 173.55 Q95.58 173.55 105.58 170 L106 197.21 L102.59 197.26 C80.51 197.26 48.78 186.06 48.78 151.8 Z"/>
+</svg>

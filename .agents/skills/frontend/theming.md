@@ -51,6 +51,7 @@ component's own z-index stays private.
 | --- | --- | --- |
 | page content | `<main>` in `src/layouts/MainLayout.vue` | `relative isolate` |
 | header | `src/components/Header.vue` | `relative z-10` |
+| new header (top bar + header) | `src/components/app-header/AppHeader.vue` | `sticky top-0 z-10` |
 | others' cursors | each cursor in `src/components/mouse/MouseObserve.vue` | `absolute z-20` |
 | dialogs, alerts, popovers | reka-ui portals into `<body>` | `z-50` (kit) |
 
@@ -63,3 +64,11 @@ component's own z-index stays private.
 - An overlay needs a position **and** a positive z-index; `z-index` is inert on a static non-flex
   item, and ties resolve by tree order. `overflow-hidden` ancestors clip whatever the z-index.
 
+## Page container
+
+Site content is at most Tailwind's `--container-7xl` (80rem, 1280px) wide and centred beyond it:
+Tailwind's `container`, extended by `@utility container` in `src/global.css`
+(`margin-inline: auto`, `padding-inline: 1rem`, `max-width: var(--container-7xl)`). Its own
+max-width overrides the built-in breakpoint steps, so it is fluid up to the cap. A full-width band
+(header background, footer) keeps its own element and puts `container` on the inner one. Use
+Tailwind's own scale, no custom width token.

@@ -13,7 +13,7 @@ calling UI work done.
 | File | Read before |
 | --- | --- |
 | [ui-kit.md](ui-kit.md) | any component or markup: where code lives, the kit, adding or changing a kit component |
-| [theming.md](theming.md) | colours, fonts, tokens, the light/dark scheme, `dark:` classes, stacking (z-index layers) |
+| [theming.md](theming.md) | colours, fonts, tokens, the light/dark scheme, `dark:` classes, stacking (z-index layers), page container width |
 | [storybook.md](storybook.md) | writing a story, running Storybook |
 | [dialogs.md](dialogs.md) | a dialog, an alert or confirmation, a form in a dialog, unsaved changes |
 | [realtime.md](realtime.md) | any socket event, a new feature store, auth state, the socket lifecycle |

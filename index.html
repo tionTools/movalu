@@ -5,13 +5,14 @@
     <meta name="color-scheme" content="light dark" />
     <script>
       try {
-        const scheme = localStorage.getItem('color-scheme')
-        if (scheme === 'light' || scheme === 'dark') {
-          document.querySelector('meta[name="color-scheme"]').content = scheme
+        const scheme = localStorage.getItem("color-scheme");
+        if (scheme === "light" || scheme === "dark") {
+          document.querySelector('meta[name="color-scheme"]').content = scheme;
         }
       } catch {}
     </script>
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Movalution</title>
   </head>
