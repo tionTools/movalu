@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  workflow_call:
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: ./.github/actions/setup
+        with:
+          packages-token: ${{ secrets.PACKAGES_TOKEN }}
+
+      - name: Format
+        run: |
+          pnpm format
+          git diff --exit-code || { echo "::error::Unformatted files: run pnpm format and commit"; exit 1; }
+
+      - name: Lint
+        run: |
+          pnpm lint
+          git diff --exit-code || { echo "::error::Lint fixed the files above: run pnpm lint and commit"; exit 1; }
+
+      - name: Type check
+        run: pnpm type-check
+
+  storybook:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: ./.github/actions/setup
+        with:
+          packages-token: ${{ secrets.PACKAGES_TOKEN }}
+
+      - name: Build Storybook
+        run: pnpm build-storybook
