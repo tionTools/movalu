@@ -22,7 +22,7 @@ onUnmounted(() => {
   <MouseObserve class="min-h-screen flex flex-col main-bg">
     <Header :routeName="route.name?.toString()" />
 
-    <main class="flex-1">
+    <main class="relative isolate flex-1">
       <RouterView />
     </main>
 

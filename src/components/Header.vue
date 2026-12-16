@@ -7,7 +7,7 @@ import ThemeToggle from '@/components/theme/ThemeToggle.vue'
 </script>
 
 <template>
-  <header class="flex items-center justify-between p-4">
+  <header class="relative z-10 flex items-center justify-between p-4">
     <AuthPanel />
     <MouseWatchToggle />
     <Presence />

@@ -52,7 +52,7 @@ watch([x, y], throttleFn)
 @reference "tailwindcss";
 
 .cursor-dot {
-  @apply absolute pointer-events-none;
+  @apply absolute z-20 pointer-events-none;
   transition: transform 250ms linear;
   will-change: transform;
 }

@@ -41,3 +41,25 @@ user switches back. Built per modern-web-guidance `dark-mode` and `dark-mode-tog
 - The switch is `src/components/theme/ThemeToggle.vue` in the header: a two-state icon button
   that shows the current scheme (sun / moon) and calls `toggle()`. A three-state control
   (system / light / dark) belongs in a settings surface, if one is ever added.
+
+## Stacking
+
+`z-index` only competes inside its stacking context, so the app is cut into fixed layers and a
+component's own z-index stays private.
+
+| Layer, bottom → top | Where | Classes |
+| --- | --- | --- |
+| page content | `<main>` in `src/layouts/MainLayout.vue` | `relative isolate` |
+| header | `src/components/Header.vue` | `relative z-10` |
+| others' cursors | each cursor in `src/components/mouse/MouseObserve.vue` | `absolute z-20` |
+| dialogs, alerts, popovers | reka-ui portals into `<body>` | `z-50` (kit) |
+
+- **`#app` is `isolate`** (`index.html`): the whole app is one context, so anything portalled to
+  `<body>` (dialogs) is always above the header and cursors, whatever z-index they carry.
+- A new app-wide layer goes into this table with its own step; never tune a number against another
+  file's internals.
+- **A component that uses `z-index` inside puts `isolate` on its own root**, so its `z-10` can't
+  leak out and compete with its siblings.
+- An overlay needs a position **and** a positive z-index; `z-index` is inert on a static non-flex
+  item, and ties resolve by tree order. `overflow-hidden` ancestors clip whatever the z-index.
+
