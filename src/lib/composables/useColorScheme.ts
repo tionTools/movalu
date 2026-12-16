@@ -12,8 +12,7 @@ export const useColorScheme = createSharedComposable(() => {
     disableTransition: false,
   })
 
-  // Two-state toggle: switch to the opposite of what is shown; landing back on the system
-  // scheme returns to `auto` instead of pinning it.
+  // Landing back on the system scheme returns to `auto` instead of pinning it.
   function toggle() {
     const target: ColorScheme = mode.state.value === 'dark' ? 'light' : 'dark'
     mode.store.value = target === mode.system.value ? 'auto' : target

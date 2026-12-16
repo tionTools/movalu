@@ -58,7 +58,6 @@ const slots = defineSlots<{
     </template>
 
     <span v-else class="flex items-center" data-slot="button-section">
-      <!-- Loading replaces the leading icon (or leads when the button has no icon slots at all) -->
       <LoaderCircle
         v-if="loading && (slots.leadingIcon || !slots.trailingIcon)"
         class="animate-spin"

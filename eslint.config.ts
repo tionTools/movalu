@@ -28,7 +28,7 @@ export default defineConfigWithVueTs(
     name: 'app/layer-ui',
     files: ['src/components/ui/**/*.{ts,vue}'],
     rules: {
-      'no-restricted-imports': [
+      '@typescript-eslint/no-restricted-imports': [
         'error',
         {
           patterns: [
@@ -41,8 +41,13 @@ export default defineConfigWithVueTs(
               message: 'Import other components/ui folders through their barrel (@/components/ui/<name>).',
             },
             {
-              group: ['pinia', 'socket.io-client', 'xior', '@movalution/contracts'],
+              group: ['pinia', 'socket.io-client', 'xior'],
               message: 'components/ui is presentation-only: data, sockets and stores belong outside it.',
+            },
+            {
+              group: ['@movalution/contracts'],
+              allowTypeImports: true,
+              message: 'components/ui takes only types from the contracts, never schemas or runtime code.',
             },
           ],
         },
