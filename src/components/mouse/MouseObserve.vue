@@ -1,16 +1,14 @@
 <script setup lang="ts">
 import { computed, shallowRef, watch } from 'vue'
 import { useMouse, useThrottleFn, useWindowFocus } from '@vueuse/core'
-import { storeToRefs } from 'pinia'
 import { RemoteCursor } from '@/components/ui/remote-cursor'
 import { useMouseStore } from '@/stores/mouse'
 import { useSocketStore } from '@/stores/socket'
 
 const socketStore = useSocketStore()
 const mouseStore = useMouseStore()
-const { cursors, watching } = storeToRefs(mouseStore)
 
-const isConnected = computed(() => socketStore.connected && watching.value)
+const isConnected = computed(() => socketStore.connected && mouseStore.watching)
 
 const windowFocus = useWindowFocus()
 const { x, y } = useMouse({ touch: false })
@@ -31,7 +29,7 @@ watch([x, y], throttleFn)
 
     <template v-if="isConnected">
       <RemoteCursor
-        v-for="cursor in cursors"
+        v-for="cursor in mouseStore.cursors"
         :id="cursor.id"
         :key="cursor.id"
         class="cursor-dot"

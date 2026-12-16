@@ -38,6 +38,10 @@ commands serve the latest version, which may differ from the pinned one.
 - **`VITE_WS_URL` is the base URL for both HTTP and Socket.IO**, so it must be `http(s)://`, never
   `ws(s)://`. `.env` points at production, `.env.local` overrides it to `http://localhost:4003/`;
   both are git-ignored.
+- **Never destructure a Pinia store** — no `storeToRefs`, no `const { foo } = useFooStore()`:
+  `const fooStore = useFooStore()`, then `fooStore.foo`. **Never change store state from outside**;
+  the store exposes actions. A story fakes state only through `$patch`
+  (`components/mouse/story/MouseObserveExample.vue`).
 - **Wire types and schemas come only from `@movalution/contracts`** (`AGENTS.md` → Backend
   contracts). The package is published from the server repo; the frontend sees a change only after
   `pnpm update @movalution/contracts`, committed with `package.json` and `pnpm-lock.yaml`

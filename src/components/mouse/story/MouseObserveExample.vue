@@ -17,8 +17,8 @@ const props = defineProps<{
 const socketStore = useSocketStore()
 const mouseStore = useMouseStore()
 
-socketStore.connected = true
-mouseStore.watching = true
+socketStore.$patch({ connected: true })
+mouseStore.$patch({ watching: true })
 
 function place(index: number, time: number): Cursor['position'] {
   const angle = time / 1500 + (index * 2 * Math.PI) / props.visitors
@@ -30,16 +30,20 @@ function place(index: number, time: number): Cursor['position'] {
 }
 
 watchEffect(() => {
-  mouseStore.cursors = Array.from({ length: props.visitors }, (_, i) => ({
-    id: `visitor-${i + 1}`,
-    position: place(i, 0),
-  }))
+  mouseStore.$patch({
+    cursors: Array.from({ length: props.visitors }, (_, i) => ({
+      id: `visitor-${i + 1}`,
+      position: place(i, 0),
+    })),
+  })
 })
 
 const { pause, resume } = useIntervalFn(
   () => {
     const now = Date.now()
-    mouseStore.cursors.forEach((cursor, i) => (cursor.position = place(i, now)))
+    mouseStore.$patch((state) => {
+      state.cursors.forEach((cursor, i) => (cursor.position = place(i, now)))
+    })
   },
   250,
   { immediate: false },
