@@ -1,14 +1,15 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
+import type { OnlineCount } from '@movalution/contracts'
 import { useSocketStore } from '@/stores/socket'
 
 export const usePresenceStore = defineStore('presence', () => {
   const socketStore = useSocketStore()
-  const online = ref<number | null>(null)
+  const online = ref<OnlineCount | null>(null)
   const isReady = computed(() => online.value !== null)
 
-  function handleOnline(count: number) {
-    online.value = count
+  function handleOnline(next: OnlineCount) {
+    online.value = next
   }
 
   socketStore.onConnected((socket) => {

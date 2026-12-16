@@ -30,7 +30,7 @@ function place(index: number, time: number): Cursor['position'] {
 }
 
 watchEffect(() => {
-  mouseStore.users = Array.from({ length: props.visitors }, (_, i) => ({
+  mouseStore.cursors = Array.from({ length: props.visitors }, (_, i) => ({
     id: `visitor-${i + 1}`,
     position: place(i, 0),
   }))
@@ -39,7 +39,7 @@ watchEffect(() => {
 const { pause, resume } = useIntervalFn(
   () => {
     const now = Date.now()
-    mouseStore.users.forEach((cursor, i) => (cursor.position = place(i, now)))
+    mouseStore.cursors.forEach((cursor, i) => (cursor.position = place(i, now)))
   },
   250,
   { immediate: false },

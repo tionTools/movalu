@@ -8,7 +8,7 @@ import { useSocketStore } from '@/stores/socket'
 
 const socketStore = useSocketStore()
 const mouseStore = useMouseStore()
-const { users, watching } = storeToRefs(mouseStore)
+const { cursors, watching } = storeToRefs(mouseStore)
 
 const isConnected = computed(() => socketStore.connected && watching.value)
 
@@ -31,7 +31,7 @@ watch([x, y], throttleFn)
 
     <template v-if="isConnected">
       <RemoteCursor
-        v-for="cursor in users"
+        v-for="cursor in cursors"
         :id="cursor.id"
         :key="cursor.id"
         class="cursor-dot"

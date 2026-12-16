@@ -1,34 +1,36 @@
 import { ref } from 'vue'
 import { defineStore } from 'pinia'
 import { mousePositionSchema } from '@movalution/contracts'
-import type { Cursor, KeyUser, MousePosition } from '@movalution/contracts'
+import type { Cursor, CursorLeft, MousePosition } from '@movalution/contracts'
 import { useSocketStore } from '@/stores/socket'
 
 export const useMouseStore = defineStore('mouse', () => {
   const socketStore = useSocketStore()
-  const users = ref<Cursor[]>([])
+  const cursors = ref<Cursor[]>([])
   const watching = ref(false)
 
-  function handleSnapshot(cursors: Cursor[]) {
-    users.value = cursors.filter((cursor) => mousePositionSchema.safeParse(cursor.position).success)
+  function handleSnapshot(snapshot: Cursor[]) {
+    cursors.value = snapshot.filter(
+      (cursor) => mousePositionSchema.safeParse(cursor.position).success,
+    )
   }
 
   function handleMoved({ id, position }: Cursor) {
     const result = mousePositionSchema.safeParse(position)
     if (!result.success) return
 
-    const user = users.value.find((u) => u.id === id)
-    if (user) {
-      user.position = result.data
+    const cursor = cursors.value.find((c) => c.id === id)
+    if (cursor) {
+      cursor.position = result.data
     } else {
-      users.value.push({ id, position: result.data })
+      cursors.value.push({ id, position: result.data })
     }
   }
 
-  function handleLeft({ id }: { id: KeyUser }) {
-    const index = users.value.findIndex((u) => u.id === id)
+  function handleLeft({ id }: CursorLeft) {
+    const index = cursors.value.findIndex((c) => c.id === id)
     if (index !== -1) {
-      users.value.splice(index, 1)
+      cursors.value.splice(index, 1)
     }
   }
 
@@ -39,7 +41,7 @@ export const useMouseStore = defineStore('mouse', () => {
   })
 
   socketStore.onDisconnected(() => {
-    users.value = []
+    cursors.value = []
     watching.value = false
   })
 
@@ -55,7 +57,7 @@ export const useMouseStore = defineStore('mouse', () => {
   function unsubscribe() {
     socketStore.socket?.emit('mouse:unsubscribe')
     watching.value = false
-    users.value = []
+    cursors.value = []
   }
 
   function toggle() {
@@ -66,5 +68,5 @@ export const useMouseStore = defineStore('mouse', () => {
     }
   }
 
-  return { users, watching, move, subscribe, unsubscribe, toggle }
+  return { cursors, watching, move, subscribe, unsubscribe, toggle }
 })

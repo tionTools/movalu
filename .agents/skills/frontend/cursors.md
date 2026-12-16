@@ -11,7 +11,7 @@ Paths are under `src`.
 - Each cursor is a `RemoteCursor` (ui-kit.md) for the `Cursor`'s id: the same object and colour as
   in `OnlineUsers`, so a visitor's cursor and avatar always match.
 - Story: `Features/MouseObserve` (`components/mouse/story/`) fakes the socket by setting the
-  stores directly (`connected`, `watching`, `users`) and moving the cursors on a timer.
+  stores directly (`connected`, `watching`, `cursors`) and moving the cursors on a timer.
 - Known open problems — different viewport sizes or zoom misplace cursors, off-screen cursors are
   still rendered — are described with candidate solutions in `TODO.md`. Read it before
   changing how positions are sent or drawn, and update it when a decision is made.

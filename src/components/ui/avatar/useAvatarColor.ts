@@ -1,3 +1,4 @@
+import type { KeyUser } from '@movalution/contracts'
 import type { MaybeRefOrGetter } from 'vue'
 
 import { computed, toValue } from 'vue'
@@ -16,7 +17,7 @@ const COLORS: AvatarColor[] = [
 ]
 
 // The only place a visitor's colour comes from: their avatar and their cursor must match.
-export function avatarColor(id: string): AvatarColor {
+export function avatarColor(id: KeyUser): AvatarColor {
   let hash = 0
   for (const char of id) {
     hash = (Math.imul(hash, 31) + (char.codePointAt(0) ?? 0)) >>> 0
@@ -24,7 +25,7 @@ export function avatarColor(id: string): AvatarColor {
   return COLORS[hash % COLORS.length]!
 }
 
-export function useAvatarColor(id: MaybeRefOrGetter<string | undefined>) {
+export function useAvatarColor(id: MaybeRefOrGetter<KeyUser | undefined>) {
   return computed(() => {
     const value = toValue(id)
     return value ? avatarColor(value) : undefined

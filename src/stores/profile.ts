@@ -1,9 +1,7 @@
 import { ref } from 'vue'
 import { defineStore } from 'pinia'
-import type { ClientToServerEvents } from '@movalution/contracts'
+import type { UserProfile } from '@movalution/contracts'
 import { useSocketStore } from '@/stores/socket'
-
-type UserProfile = Parameters<Parameters<ClientToServerEvents['profile:get']>[0]>[0]
 
 export const useProfileStore = defineStore('profile', () => {
   const socketStore = useSocketStore()

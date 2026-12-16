@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Cursor } from '@movalution/contracts'
+import type { Cursor, OnlineCount } from '@movalution/contracts'
 import type { HTMLAttributes } from 'vue'
 
 import { MousePointer2, MousePointer2Off } from '@lucide/vue'
@@ -13,8 +13,8 @@ import { ONLINE_AVATARS_MAX } from '.'
 
 const props = defineProps<{
   class?: HTMLAttributes['class']
-  online: number
-  users?: Cursor[]
+  online: OnlineCount
+  cursors?: Cursor[]
 }>()
 
 const watching = defineModel<boolean>('watching', { default: false })
@@ -30,7 +30,7 @@ watch(
 )
 
 const shown = computed(() =>
-  spreadByAvatarColor((props.users ?? []).slice(0, ONLINE_AVATARS_MAX), (cursor) => cursor.id),
+  spreadByAvatarColor((props.cursors ?? []).slice(0, ONLINE_AVATARS_MAX), (cursor) => cursor.id),
 )
 const rest = computed(() => Math.max(props.online - shown.value.length, 0))
 </script>

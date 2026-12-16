@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { KeyUser } from '@movalution/contracts'
 import type { HTMLAttributes } from 'vue'
 
 import { AvatarRoot } from 'reka-ui'
@@ -14,7 +15,7 @@ import { useAvatarColor } from './useAvatarColor'
 
 const props = defineProps<{
   class?: HTMLAttributes['class']
-  id?: string
+  id?: KeyUser
   color?: AvatarColor
 }>()
 

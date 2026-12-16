@@ -31,7 +31,7 @@ type Story = StoryObj<typeof meta>
  */
 export const Default: Story = {
   args: {
-    users: Array.from({ length: 10 }, (_, i) => ({
+    cursors: Array.from({ length: 10 }, (_, i) => ({
       id: `visitor-${i + 1}`,
       position: { x: 0, y: 0 },
     })),
