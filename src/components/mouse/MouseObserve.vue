@@ -2,6 +2,7 @@
 import { computed, shallowRef, watch } from 'vue'
 import { useMouse, useThrottleFn, useWindowFocus } from '@vueuse/core'
 import { storeToRefs } from 'pinia'
+import { RemoteCursor } from '@/components/ui/remote-cursor'
 import { useMouseStore } from '@/stores/mouse'
 import { useSocketStore } from '@/stores/socket'
 
@@ -29,14 +30,15 @@ watch([x, y], throttleFn)
     <slot />
 
     <template v-if="isConnected">
-      <div
-        v-for="user in users"
-        :key="user.id"
+      <RemoteCursor
+        v-for="cursor in users"
+        :id="cursor.id"
+        :key="cursor.id"
         class="cursor-dot"
         :style="{
-          transform: `translate3d(${user.position.x}px, ${user.position.y}px, 0)`,
+          transform: `translate3d(${cursor.position.x}px, ${cursor.position.y}px, 0)`,
         }"
-      ></div>
+      />
     </template>
 
     <div v-if="isConnected" class="fixed bg-gray-300 bottom-0 left-0 pointer-events-none">
@@ -50,7 +52,7 @@ watch([x, y], throttleFn)
 @reference "tailwindcss";
 
 .cursor-dot {
-  @apply absolute w-4 h-4 bg-blue-500 rounded-full pointer-events-none;
+  @apply absolute pointer-events-none;
   transition: transform 250ms linear;
   will-change: transform;
 }

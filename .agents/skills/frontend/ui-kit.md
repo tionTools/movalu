@@ -110,3 +110,12 @@ button: beside the display sits an icon `Button` (`aria-pressed`; the icon shows
 `ONLINE_AVATARS_MAX` (7), and the rest of `online` as `+N`. The snapshot holds only visitors who
 have moved their mouse, never yourself; `+N` is `online` minus the avatars shown, so it counts you
 and those who have not moved. Stacked avatars keep the `ring-border-inverted` cutout. At `online` 0 the dot is a static gray one, the button is disabled, and `watching` drops back to `false`.
+
+## VisitorTag and RemoteCursor
+
+- `src/components/ui/visitor-tag/` — a visitor as a pill: their `Avatar` and a `label`, which
+  falls back to the id (`KeyUser`) until the server sends something better. Not a badge.
+- `src/components/ui/remote-cursor/` — another visitor's cursor: `MousePointer2` (the icon of the
+  `OnlineUsers` toggle) filled with the visitor's `--avatar-*` colour, their `VisitorTag` always
+  below it. Positioning stays with the caller (`components/mouse/MouseObserve.vue`).
+
