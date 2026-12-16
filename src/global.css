@@ -50,6 +50,11 @@
   --ring: light-dark(oklch(0.708 0 0), oklch(0.556 0 0));
   --border-inverted: light-dark(oklch(1 0 0), oklch(0.145 0 0));
   --indicator-online: var(--color-green-600);
+  --overlay: light-dark(oklch(0 0 0 / 0.3), oklch(0 0 0 / 0.5));
+  --alert-success-foreground: light-dark(var(--color-green-600), var(--color-green-400));
+  --alert-info-foreground: light-dark(var(--color-sky-500), var(--color-sky-400));
+  --alert-warning-foreground: light-dark(var(--color-yellow-600), var(--color-yellow-400));
+  --alert-failed-foreground: light-dark(var(--color-red-600), var(--color-red-400));
 
   /* Avatar backgrounds, the palette an id picks from (as hora's badge colours). */
   --avatar-brown: light-dark(var(--color-taupe-500), var(--color-taupe-600));
@@ -86,6 +91,11 @@
   --color-ring: var(--ring);
   --color-border-inverted: var(--border-inverted);
   --color-indicator-online: var(--indicator-online);
+  --color-overlay: var(--overlay);
+  --color-alert-success-foreground: var(--alert-success-foreground);
+  --color-alert-info-foreground: var(--alert-info-foreground);
+  --color-alert-warning-foreground: var(--alert-warning-foreground);
+  --color-alert-failed-foreground: var(--alert-failed-foreground);
   --color-avatar-brown: var(--avatar-brown);
   --color-avatar-orange: var(--avatar-orange);
   --color-avatar-yellow: var(--avatar-yellow);
