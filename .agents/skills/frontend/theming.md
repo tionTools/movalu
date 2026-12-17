@@ -50,8 +50,7 @@ component's own z-index stays private.
 | Layer, bottom → top | Where | Classes |
 | --- | --- | --- |
 | page content | `<main>` in `src/layouts/MainLayout.vue` | `relative isolate` |
-| old header | `src/components/Header.vue` | `relative` (no layer) |
-| new header (top bar + header) | `src/components/app-header/AppHeader.vue` | `sticky top-0 z-10` |
+| header (top bar + header) | `src/components/app-header/AppHeader.vue` | `sticky top-0 z-10` |
 | others' cursors | each cursor in `src/components/mouse/MouseObserve.vue` | `absolute z-20` |
 | dialogs, alerts, popovers | reka-ui portals into `<body>` | `z-50` (kit) |
 

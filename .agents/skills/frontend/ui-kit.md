@@ -129,9 +129,9 @@ and those who have not moved. Stacked avatars keep the `ring-border-inverted` cu
 - `AccountMenu` (`ui/account-menu`) — the header's login state, pure UI: no requests, no stores,
   no dialogs. Props `authorized` (`null` renders nothing), `userId`, `userName`, `pending`; events
   `login` ("Log in" clicked), `settings` and `logout` (the avatar's menu). The login and settings
-  dialogs are `components/dialogs/LoginDialog` and `SettingsDialog`, mounted in `MainLayout`. Story: `UI/AccountMenu`.
-- `src/components/app-header/AppHeader.vue` — the new site header, built step by step (the old
-  `src/components/Header.vue` stays in the app until it replaces it). Three blocks in a
+  dialogs are `components/dialogs/LoginDialog` and `SettingsDialog`, mounted in `MainLayout`.
+  Story: `UI/AccountMenu`.
+- `src/components/app-header/AppHeader.vue` — the site header, built step by step. Three blocks in a
   `grid-cols-[1fr_auto_1fr]` inside `container`, so the menu stays centred whatever the sides hold:
   `#logo` (defaults to `Logo`), `#menu` (in a `<nav>`), `#actions` (login, theme toggle).
 - The whole block is `sticky top-0`: a top bar (`h-8`, the header's `bg-muted`; content through
