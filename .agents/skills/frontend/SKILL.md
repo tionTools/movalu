@@ -13,6 +13,7 @@ calling UI work done.
 | File | Read before |
 | --- | --- |
 | [ui-kit.md](ui-kit.md) | any component or markup: where code lives, the kit, adding or changing a kit component |
+| [layout.md](layout.md) | the site header (`AppHeader`, its top bar) or the account menu |
 | [theming.md](theming.md) | colours, fonts, tokens, the light/dark scheme, `dark:` classes, stacking (z-index layers), page container width |
 | [storybook.md](storybook.md) | writing a story, running Storybook |
 | [dialogs.md](dialogs.md) | a dialog, an alert or confirmation, a form in a dialog, unsaved changes |
@@ -47,7 +48,7 @@ commands serve the latest version, which may differ from the pinned one.
   `useDialog(key)` state, reads the stores it needs directly (`LoginDialog` → `useAuthStore()`,
   never an `authorized` prop), emits intent, and holds its own rules for closing itself
   (`LoginDialog` closes once `authStore.authorized` turns true). The layout or page mounts it and
-  handles its events (`MainLayout`); a page's own dialogs are mounted in that page. Kit components only emit the intent to open
+  handles its events (`MainLayout`); a page's own dialogs are mounted in that page. Components only emit the intent to open
   (`AccountMenu` → `login`); lint keeps `components/ui` away from `@/composables` and stores.
 - **One `Dialog` open at a time.** Every dialog opens through `useDialog(key)`
   (`src/composables/useDialog.ts`): `open()` refuses while another is open, `isOpen` binds to
@@ -58,7 +59,9 @@ commands serve the latest version, which may differ from the pinned one.
   `pnpm contracts:update` (latest version, then `type-check`), committed with `package.json` and `pnpm-lock.yaml`
   (`pnpm-workspace.yaml` lists it in `minimumReleaseAgeExclude`, so a fresh version installs at
   once).
-- HTTP goes through `api` (`src/api`, xior with `credentials: 'include'`). Parse every response
+- HTTP goes through `src/api` (xior with `credentials: 'include'`): `api` for requests a guest may
+  make (`me`, `login`, `logout`; a 401 there is an answer), `authApi` for requests that need a
+  login (its interceptor turns a 401 into `authStore.sessionExpired()`). Parse every response
   with its contract schema; turn errors into text the way `resolveError` in `src/stores/auth.ts`
   does.
 - Only routes under `MainLayout` have a socket: it connects in the layout's setup and disconnects

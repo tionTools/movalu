@@ -19,8 +19,9 @@ Paths are under `src`.
 - `presence:online` counts every connection, this tab included; the UI shows
   `presenceStore.others` (online − 1), since `mouse:snapshot` never has the visitor's own cursor.
 - Everyone connects, guests included (they count as online). **The login state is
-  `authStore.authorized`**, from `GET /me` (`fetchMe()` at start in `MainLayout` and after a
-  login; cleared on logout; also gives `name` and `avatar` for the account menu) — never inferred from the socket connecting. A connection error lands in
+  `authStore.authorized`** (boolean), from `GET /me` (200 = logged in with `name`/`avatar`, 401 = guest; `fetchMe()` at start in `MainLayout` and
+  after a login; cleared on logout; also gives `name` and `avatar` for the account menu).
+  `authStore.checking` is true only until the first `/me` settles (answer or error) — never inferred from the socket connecting. A connection error lands in
   `connectError` once the client stops retrying.
 - Login goes through `LoginDialog`: `GoogleSignIn` (`components/auth`) renders Google's button
   (Google Identity Services, client id `GOOGLE_CLIENT_ID` from the contracts) and hands its ID

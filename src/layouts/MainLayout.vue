@@ -2,7 +2,7 @@
 import Footer from '@/components/Footer.vue'
 import { AppHeader } from '@/components/app-header'
 import ThemeToggle from '@/components/theme/ThemeToggle.vue'
-import { AccountMenu } from '@/components/ui/account-menu'
+import AccountMenu from '@/components/account/AccountMenu.vue'
 import LoginDialog from '@/components/dialogs/LoginDialog.vue'
 import SettingsDialog from '@/components/dialogs/SettingsDialog.vue'
 import { useDialog } from '@/composables/useDialog'
@@ -56,15 +56,7 @@ onUnmounted(() => {
       </template>
       <template #actions>
         <ThemeToggle />
-        <AccountMenu
-          :authorized="authStore.authorized"
-          :pending="authStore.pending"
-          :user-name="authStore.name"
-          :user-avatar="authStore.avatar"
-          @login="openLogin"
-          @settings="openSettings"
-          @logout="authStore.logout()"
-        />
+        <AccountMenu @login="openLogin" @settings="openSettings" @logout="authStore.logout()" />
       </template>
     </AppHeader>
 

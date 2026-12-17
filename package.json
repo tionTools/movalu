@@ -20,7 +20,7 @@
   },
   "dependencies": {
     "@lucide/vue": "^1.83.0",
-    "@movalution/contracts": "^1.0.9",
+    "@movalution/contracts": "^1.0.10",
     "@vueuse/core": "^15.1.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

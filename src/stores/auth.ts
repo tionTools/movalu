@@ -1,6 +1,6 @@
 import { ref } from 'vue'
 import { defineStore } from 'pinia'
-import { api } from '@/api'
+import { api, isUnauthorized } from '@/api'
 import { useSocketStore } from '@/stores/socket'
 import {
   loginResponseSchema,
@@ -13,7 +13,8 @@ import {
 export const useAuthStore = defineStore('auth', () => {
   const error = ref<string | null>(null)
   const pending = ref(false)
-  const authorized = ref<boolean | null>(null)
+  const checking = ref(true)
+  const authorized = ref(false)
   const name = ref<string>()
   const avatar = ref<string>()
 
@@ -21,11 +22,14 @@ export const useAuthStore = defineStore('auth', () => {
     try {
       const res = await api.get('me')
       const me = meResponseSchema.parse(res.data)
-      authorized.value = me.authorized
-      name.value = me.authorized ? me.name : undefined
-      avatar.value = me.authorized ? me.avatar : undefined
+      authorized.value = true
+      name.value = me.name
+      avatar.value = me.avatar
     } catch (e) {
-      error.value = resolveError(e)
+      clearAccount()
+      if (!isUnauthorized(e)) error.value = resolveError(e)
+    } finally {
+      checking.value = false
     }
   }
 
@@ -51,6 +55,18 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
+  function clearAccount() {
+    authorized.value = false
+    name.value = undefined
+    avatar.value = undefined
+  }
+
+  /** The server rejected the session on a request that needs a login. */
+  function sessionExpired() {
+    clearAccount()
+    useSocketStore().reconnect()
+  }
+
   function reset() {
     error.value = null
   }
@@ -62,9 +78,7 @@ export const useAuthStore = defineStore('auth', () => {
     try {
       await api.post('logout')
       reset()
-      authorized.value = false
-      name.value = undefined
-      avatar.value = undefined
+      clearAccount()
       // The GIS script loads only once the login dialog has opened.
       if (typeof google !== 'undefined') google.accounts.id.disableAutoSelect()
       useSocketStore().reconnect()
@@ -75,7 +89,19 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
-  return { error, pending, authorized, name, avatar, fetchMe, login, reset, logout }
+  return {
+    error,
+    pending,
+    checking,
+    authorized,
+    name,
+    avatar,
+    fetchMe,
+    login,
+    reset,
+    logout,
+    sessionExpired,
+  }
 })
 
 function resolveError(e: unknown) {

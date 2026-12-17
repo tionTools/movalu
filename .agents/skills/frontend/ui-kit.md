@@ -94,7 +94,7 @@ abetka's letter schema (`schemas/letter.schema.json` in the abetka repo): `sourc
 
 ## Avatar
 
-`src/components/ui/avatar/` — one size (12px), **no name, initials or image**.
+`src/components/ui/avatar/` — one size (12px), an optional image (`src`), **no name or initials**.
 **A visitor's colour has one source: `avatarColor(id)`** (`avatar/useAvatarColor.ts`), a pure hash
 of the id over the avatar palette. Everything that shows a visitor (the avatar in `OnlineUsers`,
 their cursor) takes it from there, so the same person has the same colour everywhere; never
@@ -121,22 +121,9 @@ and those who have not moved. Stacked avatars keep the `ring-border-inverted` cu
   `OnlineUsers` toggle) filled with the visitor's `--avatar-*` colour, their `VisitorTag` always
   below it. Positioning stays with the caller (`components/mouse/MouseObserve.vue`).
 
-
-## Logo and AppHeader
+## Logo and Skeleton
 
 - `src/components/ui/logo/` — `src/assets/ua-logo.svg` as an `<img>` (its colours are fixed in the
   file; its gradient ids would clash if inlined). No size of its own: the caller sets it.
-- `AccountMenu` (`ui/account-menu`) — the header's login state, pure UI: no requests, no stores,
-  no dialogs. Props `authorized` (`null` renders nothing), `userId`, `userName`, `pending`; events
-  `login` ("Log in" clicked), `settings` and `logout` (the avatar's menu). The login and settings
-  dialogs are `components/dialogs/LoginDialog` and `SettingsDialog`, mounted in `MainLayout`.
-  Story: `UI/AccountMenu`.
-- `src/components/app-header/AppHeader.vue` — the site header, built step by step. Three blocks in a
-  `grid-cols-[1fr_auto_1fr]` inside `container`, so the menu stays centred whatever the sides hold:
-  `#logo` (defaults to `Logo`), `#menu` (in a `<nav>`), `#actions` (login, theme toggle).
-- The whole block is `sticky top-0`: a top bar (`h-8`, the header's `bg-muted`; content through
-  the `#top-bar` slot, right-aligned — `OnlineUsers` in `MainLayout`, mock data for now) above the
-  header (`h-12`). Scrolling down moves the block up by the bar's height (`-translate-y-8`), so the
-  header stays pinned; scrolling up or reaching the top brings the bar back. Only `transform` moves
-  (no layout shift), animated under `motion-safe:` only. The bar's height and the translate change
-  together.
+- `src/components/ui/skeleton/` — a placeholder while data loads; the caller sets its size and
+  shape. Pulses only under `motion-safe`. Story: `UI/Skeleton`.
