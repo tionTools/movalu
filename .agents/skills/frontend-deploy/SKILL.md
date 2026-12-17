@@ -8,7 +8,9 @@ build to the server over SSH (repo variables `SSH_HOST`, `SSH_USERNAME`, `SSH_PO
 `SSH_PRIVATE_KEY`). **A push to `main` is a production deploy.**
 
 - `.env` is written from the `ENV` secret before the build, so `VITE_WS_URL` (typed in
-  `env.d.ts`) is baked in at build time. A new variable goes into the secret (`gh secret set ENV < file`).
+  `env.d.ts`) is baked in at build time. A new variable goes into the secret: keep the full production file as the git-ignored
+  `.env.production` and upload it with `pnpm env:push` (replaces the whole secret). A local
+  `pnpm build` reads that file too.
 - Installing `@movalution/contracts` from GitHub Packages uses the `PACKAGES_TOKEN` secret.
 - The built `dist` replaces `~/tion.tools/movalu` on the server.
 
