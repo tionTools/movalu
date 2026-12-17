@@ -55,7 +55,7 @@ commands serve the latest version, which may differ from the pinned one.
   `AlertDialog` may open over a `Dialog` and stays outside `useDialog`.
 - **Wire types and schemas come only from `@movalution/contracts`** (`AGENTS.md` → Backend
   contracts). The package is published from the server repo; the frontend sees a change only after
-  `pnpm update @movalution/contracts`, committed with `package.json` and `pnpm-lock.yaml`
+  `pnpm contracts:update` (latest version, then `type-check`), committed with `package.json` and `pnpm-lock.yaml`
   (`pnpm-workspace.yaml` lists it in `minimumReleaseAgeExclude`, so a fresh version installs at
   once).
 - HTTP goes through `api` (`src/api`, xior with `credentials: 'include'`). Parse every response

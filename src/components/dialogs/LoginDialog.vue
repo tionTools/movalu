@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import type { AuthProvider } from '@movalution/contracts'
 import { watch } from 'vue'
 
-import { Button } from '@/components/ui/button'
+import GoogleSignIn from '@/components/auth/GoogleSignIn.vue'
 import {
   Dialog,
   DialogContent,
@@ -13,7 +14,7 @@ import { useDialog } from '@/composables/useDialog'
 import { useAuthStore } from '@/stores/auth'
 
 const emit = defineEmits<{
-  login: []
+  login: [provider: AuthProvider, token: string]
 }>()
 
 const authStore = useAuthStore()
@@ -36,9 +37,7 @@ watch(
           >Log in to vote for letters and propose your own variants.</DialogDescription
         >
       </DialogHeader>
-      <Button variant="outline" :disabled="authStore.pending" @click="emit('login')"
-        >Test login</Button
-      >
+      <GoogleSignIn @credential="emit('login', 'google', $event)" />
       <p v-if="authStore.error" role="alert" class="text-sm text-destructive">
         {{ authStore.error }}
       </p>

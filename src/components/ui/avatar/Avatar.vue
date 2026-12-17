@@ -2,7 +2,7 @@
 import type { KeyUser } from '@movalution/contracts'
 import type { HTMLAttributes } from 'vue'
 
-import { AvatarRoot } from 'reka-ui'
+import { AvatarImage, AvatarRoot } from 'reka-ui'
 import { computed } from 'vue'
 
 import { cn } from '@/lib/utils'
@@ -17,6 +17,7 @@ const props = defineProps<{
   class?: HTMLAttributes['class']
   id?: KeyUser
   color?: AvatarColor
+  src?: string
 }>()
 
 const idColor = useAvatarColor(() => props.id)
@@ -28,6 +29,13 @@ const rootClass = computed(() =>
 
 <template>
   <AvatarRoot :class="rootClass" data-slot="avatar">
+    <AvatarImage
+      v-if="props.src"
+      :src="props.src"
+      alt=""
+      referrerpolicy="no-referrer"
+      class="size-full rounded-full object-cover"
+    />
     <AvatarFallback />
   </AvatarRoot>
 </template>

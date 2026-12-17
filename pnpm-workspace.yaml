@@ -18,7 +18,4 @@ overrides:
   '@vue/server-renderer': 'rc'
   '@vue/shared': 'rc'
   '@vue/compat': 'rc'
-
-peerDependencyRules:
-  allowAny:
-    - 'vue'
+  'vue:peer': '*'

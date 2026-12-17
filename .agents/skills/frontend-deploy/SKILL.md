@@ -7,8 +7,8 @@ description: Use when changing movalu's .github/workflows (deploy.yml, ci.yml) o
 build to the server over SSH (repo variables `SSH_HOST`, `SSH_USERNAME`, `SSH_PORT`; secret
 `SSH_PRIVATE_KEY`). **A push to `main` is a production deploy.**
 
-- `.env` is written from the `ENV` secret before the build, so `VITE_WS_URL` is baked in at build
-  time. A new variable goes into the secret (`gh secret set ENV < file`).
+- `.env` is written from the `ENV` secret before the build, so `VITE_WS_URL` (typed in
+  `env.d.ts`) is baked in at build time. A new variable goes into the secret (`gh secret set ENV < file`).
 - Installing `@movalution/contracts` from GitHub Packages uses the `PACKAGES_TOKEN` secret.
 - The built `dist` replaces `~/tion.tools/movalu` on the server.
 
@@ -19,7 +19,7 @@ build to the server over SSH (repo variables `SSH_HOST`, `SSH_USERNAME`, `SSH_PO
 
 - `checks`: `pnpm format` and `pnpm lint` must leave no `git diff` (both rewrite files, so commit
   their output), then `pnpm type-check`. `storybook`: `pnpm build-storybook`.
-- `.github/actions/setup` (used by both `ci.yml` and `deploy.yml`) sets up Node 25, pnpm 11 and installs with `--frozen-lockfile`. It writes
+- `.github/actions/setup` (used by both `ci.yml` and `deploy.yml`) sets up Node 25, pnpm 12 and installs with `--frozen-lockfile`. It writes
   the GitHub Packages token to the user-level `~/.npmrc`: the project `.npmrc` would show up in the
   checks' `git diff`.
 - A new check goes into `ci.yml`, runnable locally with the same command.

@@ -19,8 +19,14 @@ Paths are under `src`.
 - `presence:online` counts every connection, this tab included; the UI shows
   `presenceStore.others` (online − 1), since `mouse:snapshot` never has the visitor's own cursor.
 - Everyone connects, guests included (they count as online). **The login state is
-  `authStore.authorized`**, from `GET /me` (`fetchMe()` at start in `MainLayout`; set directly on
-  login and logout) — never inferred from the socket connecting. A connection error lands in
+  `authStore.authorized`**, from `GET /me` (`fetchMe()` at start in `MainLayout` and after a
+  login; cleared on logout; also gives `name` and `avatar` for the account menu) — never inferred from the socket connecting. A connection error lands in
   `connectError` once the client stops retrying.
-- The login button sends a hard-coded token: there is no real authentication yet. Ask before
-  building on any notion of user identity — the server identifies users by `socket.id`.
+- Login goes through `LoginDialog`: `GoogleSignIn` (`components/auth`) renders Google's button
+  (Google Identity Services, client id `GOOGLE_CLIENT_ID` from the contracts) and hands its ID
+  token to `authStore.login(provider, token)`; the server verifies it and sets its own session
+  cookie. The GIS script loads with `useScriptTag(..., { manual: true })`:
+  the default removes it on unmount, and the dialog unmounts the button on every close.
+- Logout calls `google.accounts.id.disableAutoSelect()` (when the GIS script is loaded), so Google
+  doesn't sign the visitor straight back in; never `revoke` there — that disconnects the app.
+- Ask before building on any notion of user identity — the server identifies users by `socket.id`.

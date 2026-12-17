@@ -1,5 +1,5 @@
 name: Set up Node, pnpm and dependencies
-description: Node 25 and pnpm 11 as in deploy.yml; installs with the lockfile, @movalution/contracts from GitHub Packages.
+description: Node 25 and pnpm 12; installs with the lockfile, @movalution/contracts from GitHub Packages.
 inputs:
   packages-token:
     description: Token that can read GitHub Packages (the PACKAGES_TOKEN secret).
@@ -13,7 +13,7 @@ runs:
 
     - uses: pnpm/action-setup@v6
       with:
-        version: 11
+        version: 12
 
     # In the user-level .npmrc, so the checks' `git diff` never sees it.
     - name: Authenticate to GitHub Packages

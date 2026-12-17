@@ -13,12 +13,13 @@
     "lint:oxlint": "oxlint . --fix",
     "lint:eslint": "eslint . --fix --cache",
     "format": "oxfmt src/",
+    "contracts:update": "pnpm update @movalution/contracts --latest && pnpm type-check",
     "storybook": "storybook dev -p 6006 --no-open",
     "build-storybook": "storybook build"
   },
   "dependencies": {
     "@lucide/vue": "^1.83.0",
-    "@movalution/contracts": "^1.0.8",
+    "@movalution/contracts": "^1.0.9",
     "@vueuse/core": "^15.1.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

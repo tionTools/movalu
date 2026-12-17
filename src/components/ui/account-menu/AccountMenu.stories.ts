@@ -13,6 +13,7 @@ const meta = {
     pending: { control: 'boolean' },
     userId: { control: 'text' },
     userName: { control: 'text' },
+    userAvatar: { control: 'text' },
   },
   args: {
     authorized: false,

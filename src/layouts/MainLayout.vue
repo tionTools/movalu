@@ -1,42 +1,42 @@
 <script setup lang="ts">
-import Footer from "@/components/Footer.vue";
-import { AppHeader } from "@/components/app-header";
-import ThemeToggle from "@/components/theme/ThemeToggle.vue";
-import { AccountMenu } from "@/components/ui/account-menu";
-import LoginDialog from "@/components/dialogs/LoginDialog.vue";
-import SettingsDialog from "@/components/dialogs/SettingsDialog.vue";
-import { useDialog } from "@/composables/useDialog";
-import { OnlineUsers } from "@/components/ui/online-users";
-import { onUnmounted } from "vue";
+import Footer from '@/components/Footer.vue'
+import { AppHeader } from '@/components/app-header'
+import ThemeToggle from '@/components/theme/ThemeToggle.vue'
+import { AccountMenu } from '@/components/ui/account-menu'
+import LoginDialog from '@/components/dialogs/LoginDialog.vue'
+import SettingsDialog from '@/components/dialogs/SettingsDialog.vue'
+import { useDialog } from '@/composables/useDialog'
+import { OnlineUsers } from '@/components/ui/online-users'
+import { onUnmounted } from 'vue'
 // import { useRoute } from 'vue-router'
-import { useAuthStore } from "@/stores/auth";
-import { useMouseStore } from "@/stores/mouse";
-import { usePresenceStore } from "@/stores/presence";
-import { useSocketStore } from "@/stores/socket";
-import MouseObserve from "@/components/mouse/MouseObserve.vue";
+import { useAuthStore } from '@/stores/auth'
+import { useMouseStore } from '@/stores/mouse'
+import { usePresenceStore } from '@/stores/presence'
+import { useSocketStore } from '@/stores/socket'
+import MouseObserve from '@/components/mouse/MouseObserve.vue'
 
 // const route = useRoute()
-const menu = ["Alphabet", "Manifesto", "Stats"];
-const socketStore = useSocketStore();
-const presenceStore = usePresenceStore();
-const mouseStore = useMouseStore();
-const authStore = useAuthStore();
-const { open: openLogin } = useDialog("login");
-const { open: openSettings } = useDialog("settings");
+const menu = ['Alphabet', 'Manifesto', 'Stats']
+const socketStore = useSocketStore()
+const presenceStore = usePresenceStore()
+const mouseStore = useMouseStore()
+const authStore = useAuthStore()
+const { open: openLogin } = useDialog('login')
+const { open: openSettings } = useDialog('settings')
 
 function setWatching(next: boolean) {
-  if (next) mouseStore.subscribe();
-  else mouseStore.unsubscribe();
+  if (next) mouseStore.subscribe()
+  else mouseStore.unsubscribe()
 }
 
 // connect() in setup, not onMounted: child onMounted hooks run before the
 // parent's, so the socket must exist before children mount and attach listeners.
-socketStore.connect();
-authStore.fetchMe();
+socketStore.connect()
+authStore.fetchMe()
 
 onUnmounted(() => {
-  socketStore.disconnect();
-});
+  socketStore.disconnect()
+})
 </script>
 
 <template>
@@ -59,6 +59,8 @@ onUnmounted(() => {
         <AccountMenu
           :authorized="authStore.authorized"
           :pending="authStore.pending"
+          :user-name="authStore.name"
+          :user-avatar="authStore.avatar"
           @login="openLogin"
           @settings="openSettings"
           @logout="authStore.logout()"
@@ -72,7 +74,7 @@ onUnmounted(() => {
 
     <Footer />
 
-    <LoginDialog @login="authStore.login('token')" />
+    <LoginDialog @login="authStore.login" />
     <SettingsDialog />
   </MouseObserve>
 </template>

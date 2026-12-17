@@ -21,6 +21,7 @@ const props = defineProps<{
   authorized: boolean | null
   userId?: KeyUser
   userName?: string
+  userAvatar?: string
   pending?: boolean
 }>()
 
@@ -42,7 +43,7 @@ const emit = defineEmits<{
     <DropdownMenu v-else>
       <DropdownMenuTrigger as-child>
         <Button variant="ghost" size="sm" icon aria-label="Account">
-          <Avatar :id="props.userId" class="size-5" />
+          <Avatar :id="props.userId" :src="props.userAvatar" class="size-5" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" :side-offset="8">

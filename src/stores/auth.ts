@@ -6,6 +6,7 @@ import {
   loginResponseSchema,
   meResponseSchema,
   validationErrorSchema,
+  type AuthProvider,
   type LoginInput,
 } from '@movalution/contracts'
 
@@ -13,27 +14,32 @@ export const useAuthStore = defineStore('auth', () => {
   const error = ref<string | null>(null)
   const pending = ref(false)
   const authorized = ref<boolean | null>(null)
+  const name = ref<string>()
+  const avatar = ref<string>()
 
   async function fetchMe() {
     try {
       const res = await api.get('me')
-      authorized.value = meResponseSchema.parse(res.data).authorized
+      const me = meResponseSchema.parse(res.data)
+      authorized.value = me.authorized
+      name.value = me.authorized ? me.name : undefined
+      avatar.value = me.authorized ? me.avatar : undefined
     } catch (e) {
       error.value = resolveError(e)
     }
   }
 
-  async function login(token: LoginInput['token']) {
+  async function login(provider: AuthProvider, token: LoginInput['token']) {
     pending.value = true
     error.value = null
 
     try {
-      const body: LoginInput = { token }
+      const body: LoginInput = { provider, token }
       const res = await api.post('login', body)
       const data = loginResponseSchema.parse(res.data)
 
       if (data.status === 'ok') {
-        authorized.value = true
+        await fetchMe()
         useSocketStore().reconnect()
       } else {
         error.value = 'Authorization failed'
@@ -57,6 +63,10 @@ export const useAuthStore = defineStore('auth', () => {
       await api.post('logout')
       reset()
       authorized.value = false
+      name.value = undefined
+      avatar.value = undefined
+      // The GIS script loads only once the login dialog has opened.
+      if (typeof google !== 'undefined') google.accounts.id.disableAutoSelect()
       useSocketStore().reconnect()
     } catch (e) {
       error.value = resolveError(e)
@@ -65,7 +75,7 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
-  return { error, pending, authorized, fetchMe, login, reset, logout }
+  return { error, pending, authorized, name, avatar, fetchMe, login, reset, logout }
 })
 
 function resolveError(e: unknown) {
