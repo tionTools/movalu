@@ -42,6 +42,17 @@ commands serve the latest version, which may differ from the pinned one.
   `const fooStore = useFooStore()`, then `fooStore.foo`. **Never change store state from outside**;
   the store exposes actions. A story fakes state only through `$patch`
   (`components/mouse/story/MouseObserveExample.vue`).
+- **Every dialog is its own wrapper component** in `src/components/dialogs/` (`LoginDialog`,
+  `SettingsDialog`); layouts and pages never use the bare kit `Dialog`. The wrapper takes its
+  `useDialog(key)` state, reads the stores it needs directly (`LoginDialog` → `useAuthStore()`,
+  never an `authorized` prop), emits intent, and holds its own rules for closing itself
+  (`LoginDialog` closes once `authStore.authorized` turns true). The layout or page mounts it and
+  handles its events (`MainLayout`); a page's own dialogs are mounted in that page. Kit components only emit the intent to open
+  (`AccountMenu` → `login`); lint keeps `components/ui` away from `@/composables` and stores.
+- **One `Dialog` open at a time.** Every dialog opens through `useDialog(key)`
+  (`src/composables/useDialog.ts`): `open()` refuses while another is open, `isOpen` binds to
+  `v-model:open`. A new dialog adds its key to `DialogKey`, so all dialogs are listed there. An
+  `AlertDialog` may open over a `Dialog` and stays outside `useDialog`.
 - **Wire types and schemas come only from `@movalution/contracts`** (`AGENTS.md` → Backend
   contracts). The package is published from the server repo; the frontend sees a change only after
   `pnpm update @movalution/contracts`, committed with `package.json` and `pnpm-lock.yaml`
