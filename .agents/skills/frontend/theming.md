@@ -64,7 +64,9 @@ component's own z-index stays private.
   item, and ties resolve by tree order. `overflow-hidden` ancestors clip whatever the z-index.
 - **Never `overflow-hidden` above a `sticky` element** (the header): it makes the ancestor a scroll
   container, so `sticky` sticks inside it, not to the window. Clip with `overflow-clip` instead
-  (`components/mouse/MouseObserve.vue`).
+  (`components/mouse/MouseObserve.vue`). The clipping element must be `relative`: `overflow-clip`
+  doesn't clip `absolute` children positioned against an ancestor above it (others' cursors from a
+  wider screen would add scrollbars).
 
 ## Page container
 
