@@ -50,7 +50,7 @@ component's own z-index stays private.
 | Layer, bottom → top | Where | Classes |
 | --- | --- | --- |
 | page content | `<main>` in `src/layouts/MainLayout.vue` | `relative isolate` |
-| header | `src/components/Header.vue` | `relative z-10` |
+| old header | `src/components/Header.vue` | `relative` (no layer) |
 | new header (top bar + header) | `src/components/app-header/AppHeader.vue` | `sticky top-0 z-10` |
 | others' cursors | each cursor in `src/components/mouse/MouseObserve.vue` | `absolute z-20` |
 | dialogs, alerts, popovers | reka-ui portals into `<body>` | `z-50` (kit) |
@@ -63,6 +63,9 @@ component's own z-index stays private.
   leak out and compete with its siblings.
 - An overlay needs a position **and** a positive z-index; `z-index` is inert on a static non-flex
   item, and ties resolve by tree order. `overflow-hidden` ancestors clip whatever the z-index.
+- **Never `overflow-hidden` above a `sticky` element** (the header): it makes the ancestor a scroll
+  container, so `sticky` sticks inside it, not to the window. Clip with `overflow-clip` instead
+  (`components/mouse/MouseObserve.vue`).
 
 ## Page container
 

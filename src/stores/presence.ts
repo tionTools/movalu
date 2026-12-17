@@ -9,7 +9,7 @@ export const usePresenceStore = defineStore('presence', () => {
   const isReady = computed(() => online.value !== null)
 
   function handleOnline(next: OnlineCount) {
-    online.value = next
+    online.value = Math.max(next - 1, 0)
   }
 
   socketStore.onConnected((socket) => {

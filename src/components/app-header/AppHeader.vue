@@ -26,17 +26,19 @@ watch(y, (next, prev) => {
     :class="
       cn(
         'sticky top-0 z-10 duration-200 motion-safe:transition-transform',
-        topBarHidden && '-translate-y-6',
+        topBarHidden && '-translate-y-8',
         props.class,
       )
     "
     :data-top-bar="topBarHidden ? 'hidden' : 'shown'"
     data-slot="app-header"
   >
-    <div class="h-6 bg-primary text-primary-foreground" data-slot="app-header-top-bar">
-      <div class="container h-full" />
+    <div class="h-8 bg-muted" data-slot="app-header-top-bar">
+      <div class="container flex h-full items-center justify-end gap-2">
+        <slot name="top-bar" />
+      </div>
     </div>
-    <header class="h-12 bg-muted">
+    <header class="h-16 bg-muted">
       <div class="container grid h-full grid-cols-[1fr_auto_1fr] items-center gap-4">
         <div class="flex items-center justify-start">
           <slot name="logo">

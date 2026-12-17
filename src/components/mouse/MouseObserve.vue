@@ -24,7 +24,7 @@ watch([x, y], throttleFn)
 </script>
 
 <template>
-  <div class="static overflow-hidden">
+  <div class="static overflow-clip">
     <slot />
 
     <template v-if="isConnected">
