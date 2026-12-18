@@ -19,6 +19,7 @@ calling UI work done.
 | [dialogs.md](dialogs.md) | a dialog, an alert or confirmation, a form in a dialog, unsaved changes |
 | [realtime.md](realtime.md) | any socket event, a new feature store, auth state, the socket lifecycle |
 | [cursors.md](cursors.md) | the shared cursors overlay or its toggle |
+| [i18n.md](i18n.md) | any user-facing text, a translation, a route or link (locale prefix), `<html lang>` |
 
 ## Modern web guidance
 

@@ -21,10 +21,10 @@ const year = new Date().getFullYear()
       </div>
 
       <nav aria-label="Legal" class="flex flex-wrap gap-x-4 gap-y-1">
-        <RouterLink to="/privacy" class="hover:text-foreground hover:underline">
+        <RouterLink :to="{ name: 'privacy' }" class="hover:text-foreground hover:underline">
           Privacy Policy
         </RouterLink>
-        <RouterLink to="/terms" class="hover:text-foreground hover:underline">
+        <RouterLink :to="{ name: 'terms' }" class="hover:text-foreground hover:underline">
           Terms of Service
         </RouterLink>
         <a

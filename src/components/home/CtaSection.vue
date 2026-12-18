@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import { ArrowDown } from '@lucide/vue'
+import { useI18n } from 'vue-i18n'
 
 import { Button } from '@/components/ui/button'
 
 import { ALPHABET_SECTION_ID } from './AlphabetSection.vue'
+
+const { t } = useI18n()
 
 function goToAlphabet() {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -24,7 +27,7 @@ function goToAlphabet() {
       Vote for a Latin variant of every letter or propose your own. The community decides.
     </p>
     <Button size="lg" @click="goToAlphabet">
-      Go to the alphabet
+      {{ t('home.toAlphabet') }}
       <template #trailingIcon><ArrowDown /></template>
     </Button>
   </section>

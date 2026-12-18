@@ -22,7 +22,7 @@ const REPO = 'https://github.com/tionTools/movalu'
     <p>
       Signing in with Google is optional and only needed to vote. One person, one account: don't
       create accounts to vote more than once or use automated tools to vote. See the
-      <RouterLink to="/privacy">Privacy Policy</RouterLink> for what data is used.
+      <RouterLink :to="{ name: 'privacy' }">Privacy Policy</RouterLink> for what data is used.
     </p>
 
     <h2>Your contributions</h2>
