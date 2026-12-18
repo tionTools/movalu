@@ -13,7 +13,7 @@ calling UI work done.
 | File | Read before |
 | --- | --- |
 | [ui-kit.md](ui-kit.md) | any component or markup: where code lives, the kit, adding or changing a kit component |
-| [layout.md](layout.md) | the site header (`AppHeader`, its top bar) or the account menu |
+| [layout.md](layout.md) | the site header (`AppHeader`, its top bar), the account menu, the home page sections |
 | [theming.md](theming.md) | colours, fonts, tokens, the light/dark scheme, `dark:` classes, stacking (z-index layers), page container width |
 | [storybook.md](storybook.md) | writing a story, running Storybook |
 | [dialogs.md](dialogs.md) | a dialog, an alert or confirmation, a form in a dialog, unsaved changes |

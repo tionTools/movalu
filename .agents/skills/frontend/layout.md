@@ -15,3 +15,12 @@
   menu): `MainLayout` opens `LoginDialog`/`SettingsDialog`. Log out is its own: it asks through
   `useConfirmStore().confirm()` with `authStore.logout()` as the action (dialogs.md). Story:
   `Features/AccountMenu` (sets the store and stubs `logout` in `story/AccountMenuExample.vue`).
+- Home page (`pages/home/Page.vue`): `components/home/CtaSection.vue` (its button scrolls to the
+  alphabet, smoothly unless reduced motion) and `components/home/AlphabetSection.vue`
+  (`AlphabetGrid` with `UKRAINIAN_LETTERS` and `APOSTROPHE`). Anything scrolled to sits under the
+  sticky header: offset it by the header alone (`scroll-mt-12`), as scrolling down hides the top
+  bar; the alphabet's `--alphabet-height` subtracts the same `3rem`. Change them with the header.
+- Legal pages `/privacy` and `/terms` (`pages/legal/`, wrapped in `components/legal/LegalArticle.vue`)
+  are what Google's brand verification checks, linked from the footer. The privacy text states
+  what the code does with data; a change to that (stored fields, cookies, where votes go) updates
+  the page and its `updated` date in the same change.

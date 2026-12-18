@@ -1,9 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 
-import { AlphabetGrid } from '.'
+import { APOSTROPHE, AlphabetGrid, UKRAINIAN_LETTERS } from '.'
 
-// The 33 letters, then the apostrophe: not a letter, but it needs a Latin form too.
-const UKRAINIAN = [...'АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ', 'ʼ']
+const UKRAINIAN = [...UKRAINIAN_LETTERS, APOSTROPHE]
 
 const meta = {
   title: 'UI/AlphabetGrid',

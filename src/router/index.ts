@@ -15,6 +15,16 @@ const router = createRouter({
           component: () => import('@/pages/home/Page.vue'),
         },
         {
+          path: '/privacy',
+          name: 'privacy',
+          component: () => import('@/pages/legal/PrivacyPage.vue'),
+        },
+        {
+          path: '/terms',
+          name: 'terms',
+          component: () => import('@/pages/legal/TermsPage.vue'),
+        },
+        {
           path: '/test',
           name: 'test',
           component: () => import('@/pages/TestPage.vue'),
