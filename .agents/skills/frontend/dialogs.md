@@ -5,9 +5,19 @@ Paths are under `src`.
 - **Kit:** `components/ui/dialog` and `components/ui/alert-dialog` (reka-ui). `DialogHeader` has
   the close X (`noClose`, `closeDisabled`); `DialogFooter` has a `left` slot; `AlertDialogHeader`
   takes a `status` (`success`, `info`, `warning`, `warning-2`, `failed`) for its icon.
-- **One confirmation dialog for the app:** `ConfirmDialog` (`components/confirm`) is mounted once in
+- **Every alert dialog goes through `ConfirmDialog`** (`components/confirm`), mounted once in
   `App.vue` and driven by `useConfirmStore().confirm({...})`, which resolves to a boolean. Never
-  mount a second one in the app; a story that needs it renders its own.
+  mount a second one or a bare `AlertDialog` in the app; a story that needs it renders its own.
+  - `action` runs on confirm with a spinner; if it throws, the dialog stays open with
+    `errorText`. A store action used there must rethrow (`authStore.logout`).
+  - `cancelText: false` makes it undismissable: no Cancel, Escape and click outside do nothing.
+  - **Only one alert is open at a time. A `confirm()` while one is open becomes a toast** with the
+    same title, description and action button (status → toast type). A dismissible one closes on
+    its own after the usual time; an undismissable one stays, with no countdown, until its action
+    is clicked. **Write every alert so it still works as a toast**: short title, the action's
+    label as its only button, nothing that needs the dialog's layout.
+  - Story: `Features/ConfirmDialog` (logout, a failing action, undismissable, the 409-while-open
+    case).
 - **Every form dialog is a `FormDialog`** (`components/form-dialog`); never re-implement
   click-outside or confirm handling per dialog. The form inside calls
   `useFormDialog(isDirty, isBusy)` and closes through `requestClose()`. While dirty, click-outside

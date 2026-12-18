@@ -53,9 +53,12 @@ component's own z-index stays private.
 | header (top bar + header) | `src/components/app-header/AppHeader.vue` | `sticky top-0 z-10` |
 | others' cursors | each cursor in `src/components/mouse/MouseObserve.vue` | `absolute z-20` |
 | dialogs, alerts, popovers | reka-ui portals into `<body>` | `z-50` (kit) |
+| toasts | `Toaster` teleported into `<body>` in `src/App.vue` | vue-sonner's own z-index (far above `z-50`) |
 
 - **`#app` is `isolate`** (`index.html`): the whole app is one context, so anything portalled to
   `<body>` (dialogs) is always above the header and cursors, whatever z-index they carry.
+  vue-sonner renders in place, not in a portal: the `Toaster` must stay teleported into `<body>`,
+  or `#app`'s context traps it under the dialogs.
 - A new app-wide layer goes into this table with its own step; never tune a number against another
   file's internals.
 - **A component that uses `z-index` inside puts `isolate` on its own root**, so its `z-10` can't

@@ -127,3 +127,7 @@ and those who have not moved. Stacked avatars keep the `ring-border-inverted` cu
   file; its gradient ids would clash if inlined). No size of its own: the caller sets it.
 - `src/components/ui/skeleton/` — a placeholder while data loads; the caller sets its size and
   shape. Pulses only under `motion-safe`. Story: `UI/Skeleton`.
+- `src/components/ui/sonner/` — toasts (vue-sonner) restyled: a status icon, a countdown bar along
+  the bottom (paused while hovered, off under `motion-reduce`), action buttons in our `Button`
+  styles. One `Toaster` for the app, in `src/App.vue` (layers: theming.md); show one with
+  `toast()` / `toast.success()` … from `vue-sonner`. Story: `UI/Sonner`.

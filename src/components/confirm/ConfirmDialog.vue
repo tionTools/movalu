@@ -3,6 +3,7 @@ import { computed } from 'vue'
 
 import {
   AlertDialog,
+  AlertDialogBody,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -13,13 +14,8 @@ import {
 import { Button } from '@/components/ui/button'
 import { useConfirmStore } from '@/stores/confirm'
 
-// Single global confirmation dialog, bound to the confirm store. Any code can
-// `await useConfirmStore().confirm(...)` and this renders the prompt.
-//
-// The confirm action is a plain Button (not reka's AlertDialogAction) so it
-// resolves `true` deterministically — reka's auto-closing action would race with
-// the `@update:open` handler and could resolve `false` on a confirm click.
-// `AlertDialogCancel` is fine: both it and `@update:open` resolve `false`.
+// The confirm action is a plain Button (not reka's AlertDialogAction): reka's action closes on
+// click and would race `accept()`, which closes only once the action has succeeded.
 const confirmStore = useConfirmStore()
 
 const status = computed(
@@ -28,7 +24,7 @@ const status = computed(
 </script>
 
 <template>
-  <AlertDialog :open="confirmStore.isOpen" @update:open="!$event && confirmStore.resolve(false)">
+  <AlertDialog :open="confirmStore.isOpen" @update:open="!$event && confirmStore.dismiss()">
     <AlertDialogContent>
       <AlertDialogHeader :status>
         <AlertDialogTitle>{{ confirmStore.options.title }}</AlertDialogTitle>
@@ -36,13 +32,21 @@ const status = computed(
           {{ confirmStore.options.description }}
         </AlertDialogDescription>
       </AlertDialogHeader>
+      <AlertDialogBody v-if="confirmStore.error">
+        <p role="alert" class="text-sm text-destructive">{{ confirmStore.error }}</p>
+      </AlertDialogBody>
       <AlertDialogFooter>
-        <AlertDialogCancel @click="confirmStore.resolve(false)">
+        <AlertDialogCancel
+          v-if="confirmStore.options.cancelText"
+          :disabled="confirmStore.pending"
+          @click="confirmStore.dismiss()"
+        >
           {{ confirmStore.options.cancelText }}
         </AlertDialogCancel>
         <Button
           :variant="confirmStore.options.destructive ? 'destructive' : 'default'"
-          @click="confirmStore.resolve(true)"
+          :loading="confirmStore.pending"
+          @click="confirmStore.accept()"
         >
           {{ confirmStore.options.confirmText }}
         </Button>

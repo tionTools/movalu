@@ -11,7 +11,7 @@
   together.
 - `src/components/account/AccountMenu.vue` — the header's login state, read from `authStore`, no
   props. While `authStore.checking` (the first `/me`) it shows a skeleton, never "Log in", so a
-  returning visitor doesn't see it flash. Events `login` ("Log in"), `settings` and `logout` (the
-  avatar's menu): `MainLayout` opens `LoginDialog`/`SettingsDialog` and calls
-  `authStore.logout()`. Story: `Features/AccountMenu` (sets the store through
-  `story/AccountMenuExample.vue`).
+  returning visitor doesn't see it flash. Events `login` ("Log in") and `settings` (the avatar's
+  menu): `MainLayout` opens `LoginDialog`/`SettingsDialog`. Log out is its own: it asks through
+  `useConfirmStore().confirm()` with `authStore.logout()` as the action (dialogs.md). Story:
+  `Features/AccountMenu` (sets the store and stubs `logout` in `story/AccountMenuExample.vue`).

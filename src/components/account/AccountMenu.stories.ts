@@ -18,7 +18,6 @@ const meta = {
     name: 'Olena',
     onLogin: fn(),
     onSettings: fn(),
-    onLogout: fn(),
   },
   render: (args) => {
     const [, updateArgs] = useArgs()
@@ -31,12 +30,8 @@ const meta = {
           args.onLogin?.()
           updateArgs({ state: 'authorized' })
         },
-        onLogout: () => {
-          args.onLogout?.()
-          updateArgs({ state: 'guest' })
-        },
       }),
-      template: `<AccountMenuExample v-bind="args" @login="onLogin" @logout="onLogout" />`,
+      template: `<AccountMenuExample v-bind="args" @login="onLogin" />`,
     }
   },
 } satisfies Meta<typeof AccountMenuExample>
@@ -47,6 +42,7 @@ type Story = StoryObj<typeof meta>
 /**
  * The header's login state, read from `authStore` (the story sets it). `checking`: a skeleton
  * until `GET /me` answers. Guest: "Log in" emits `login`. Logged in: the avatar opens Settings
- * (`settings`) and Log out (`logout`). The layout owns the dialogs and the logout request.
+ * (`settings`) and Log out, which asks for confirmation itself (`ConfirmDialog`). The layout owns
+ * the login and settings dialogs.
  */
 export const Default: Story = {}

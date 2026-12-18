@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { watchEffect } from 'vue'
 
+import { ConfirmDialog } from '@/components/confirm'
 import { useAuthStore } from '@/stores/auth'
 
 import AccountMenu from '../AccountMenu.vue'
@@ -14,10 +15,15 @@ const props = defineProps<{
 const emit = defineEmits<{
   login: []
   settings: []
-  logout: []
 }>()
 
 const authStore = useAuthStore()
+
+// No server here: logging out just waits and turns the visitor into a guest.
+authStore.logout = async () => {
+  await new Promise((resolve) => setTimeout(resolve, 600))
+  authStore.$patch({ authorized: false, name: undefined, avatar: undefined })
+}
 
 watchEffect(() => {
   authStore.$patch({
@@ -31,6 +37,7 @@ watchEffect(() => {
 
 <template>
   <div class="flex justify-end p-4">
-    <AccountMenu @login="emit('login')" @settings="emit('settings')" @logout="emit('logout')" />
+    <AccountMenu @login="emit('login')" @settings="emit('settings')" />
   </div>
+  <ConfirmDialog />
 </template>

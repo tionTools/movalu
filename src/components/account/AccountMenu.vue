@@ -13,14 +13,25 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useAuthStore } from '@/stores/auth'
+import { useConfirmStore } from '@/stores/confirm'
 
 const emit = defineEmits<{
   login: []
   settings: []
-  logout: []
 }>()
 
 const authStore = useAuthStore()
+const confirmStore = useConfirmStore()
+
+function confirmLogout() {
+  void confirmStore.confirm({
+    title: 'Log out?',
+    description: 'You can log in again at any time.',
+    confirmText: 'Log out',
+    errorText: 'Could not log out. Try again.',
+    action: () => authStore.logout(),
+  })
+}
 </script>
 
 <template>
@@ -42,7 +53,7 @@ const authStore = useAuthStore()
           Settings
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem :disabled="authStore.pending" @select="emit('logout')">
+        <DropdownMenuItem :disabled="authStore.pending" @select="confirmLogout">
           <LogOut />
           Log out
         </DropdownMenuItem>

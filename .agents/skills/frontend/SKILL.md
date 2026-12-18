@@ -65,8 +65,8 @@ commands serve the latest version, which may differ from the pinned one.
   login (its interceptor turns a 401 into `authStore.sessionExpired()`). Both send
   `CONTRACTS_VERSION` in `CONTRACTS_VERSION_HEADER`, and the socket in `auth.contractsVersion`; the
   server refuses any other version (409 / `connect_error` `CONTRACTS_MISMATCH`, contracts skill in
-  movalu-ws), which sets `contractsStore.mismatch` and opens the undismissable
-  `ContractsMismatchDialog` (reload). Parse every response
+  movalu-ws), and `contractsStore.reportMismatch()` asks once for a reload through
+  the confirm dialog, undismissable (dialogs.md). Parse every response
   with its contract schema; turn errors into text the way `resolveError` in `src/stores/auth.ts`
   does.
 - Only routes under `MainLayout` have a socket: it connects in the layout's setup and disconnects

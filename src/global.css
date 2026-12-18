@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
+@import 'vue-sonner/style.css' layer(components);
 
 /* `dark:` follows the rendered scheme: an explicit override in the color-scheme meta, else the
    system preference. No JS class, so it is right even before JS runs. */
@@ -68,6 +69,7 @@
 }
 
 @theme inline {
+  --animate-spin-slow: spin 3s linear infinite;
   /* Fonts go here once chosen: --font-sans, --font-mono. */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -122,5 +124,11 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@keyframes toast-countdown {
+  to {
+    background-size: 0% 3px;
   }
 }

@@ -84,6 +84,7 @@ export const useAuthStore = defineStore('auth', () => {
       useSocketStore().reconnect()
     } catch (e) {
       error.value = resolveError(e)
+      throw e
     } finally {
       pending.value = false
     }
