@@ -1,3 +1,4 @@
+export { default as AlphabetGrid } from './AlphabetGrid.vue'
 export { default as AlphabetLetter } from './AlphabetLetter.vue'
 
 export interface AlphabetVariant {

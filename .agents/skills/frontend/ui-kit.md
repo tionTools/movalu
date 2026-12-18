@@ -76,6 +76,21 @@ abetka's letter schema (`schemas/letter.schema.json` in the abetka repo): `sourc
 - The story is a single `Default` with controls, on `Ї`'s real variants; new facets are controls
   on it, not new stories, until the props settle.
 
+## AlphabetGrid
+
+`src/components/ui/alphabet/AlphabetGrid.vue` — the grid for the alphabet. **Always 36 cells: the
+33 letters of the Ukrainian alphabet** (letters the community removed included, in alphabet
+order), **the apostrophe** (not a letter, but it needs a Latin form too), **then 2 free slots**
+(stats or other visuals; never between letters). 36 fills every row
+at 3, 4, 6, 9 and 12 columns, picked by container width (28, 40, 56, 72rem); nothing else is used.
+- **A cell stays between 4:3 and square** (never taller than wide, never stretched): rows share
+  the height the caller allows through `--alphabet-height` (default `100dvh`) within those bounds,
+  so wide layouts fit on screen and narrow ones scroll.
+- The apostrophe and the 2 free slots always share the last row, so the free slots may merge into
+  one wide cell (`col-span-2`) in every layout. Never span rows: the cells above are letters.
+- Pure CSS (container queries and `cqw` in its scoped style). A cell that scales its content uses
+  `[container-type:size]` and `cq` units. Story: `UI/AlphabetGrid`.
+
 ## Adding and changing kit components
 
 - **Any divergence is the user's call**: a new primitive, a raw element in place of a kit
