@@ -3,7 +3,7 @@
 Paths are under `src`.
 
 - Overlay: `components/mouse/MouseObserve.vue` (wraps `MainLayout`); toggle: the
-  `OnlineUsers` button in the header top bar (`MainLayout`, `mouseStore.subscribe`/`unsubscribe`); state: `stores/mouse.ts`. Server side:
+  `OnlineUsers` button in the header top bar (layout.md, `mouseStore.toggle`); state: `stores/mouse.ts`. Server side:
   the server's mouse feature.
 - Positions are **page coordinates** (`useMouse`, scroll included), sent throttled and only while
   the window has focus. Others' cursors are drawn at the same page coordinates.

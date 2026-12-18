@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { errorText } from '@/api/errors'
 import { useSocketStore } from '@/stores/socket'
 import { voteResultSchema } from '@movalution/contracts'
 import type { ChangeInput, Target } from '@movalution/contracts'
@@ -30,12 +31,11 @@ async function cast(option: ChangeInput['option']) {
       await socket.timeout(5000).emitWithAck('vote:cast', input),
     )
 
-    if (!result.success) message.value = 'Unexpected server response'
+    if (!result.success) message.value = errorText({ code: 'INTERNAL' })
     else if (result.data.ok) message.value = null
-    else if (result.data.code === 401) message.value = 'Log in to vote'
-    else message.value = 'The vote was rejected'
+    else message.value = errorText(result.data.error)
   } catch {
-    message.value = 'The server did not answer'
+    message.value = errorText(null)
   } finally {
     pending.value = false
   }

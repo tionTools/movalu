@@ -13,7 +13,7 @@ calling UI work done.
 | File | Read before |
 | --- | --- |
 | [ui-kit.md](ui-kit.md) | any component or markup: where code lives, the kit, adding or changing a kit component |
-| [layout.md](layout.md) | the site header (`AppHeader`, its top bar), the account menu, the home page sections |
+| [layout.md](layout.md) | the site header (`AppHeader`, its top bar), online users, the account menu, the home page sections |
 | [theming.md](theming.md) | colours, fonts, tokens, the light/dark scheme, `dark:` classes, stacking (z-index layers), page container width |
 | [storybook.md](storybook.md) | writing a story, running Storybook |
 | [dialogs.md](dialogs.md) | a dialog, an alert or confirmation, a form in a dialog, unsaved changes |
@@ -62,21 +62,27 @@ commands serve the latest version, which may differ from the pinned one.
   (`pnpm-workspace.yaml` lists it in `minimumReleaseAgeExclude`, so a fresh version installs at
   once).
 - HTTP goes through `src/api` (xior with `credentials: 'include'`): `api` for requests a guest may
-  make (`me`, `login`, `logout`; a 401 there is an answer), `authApi` for requests that need a
-  login (its interceptor turns a 401 into `authStore.sessionExpired()`). Both send
+  make (`me`, `login`, `logout`; `UNAUTHORIZED` there is an answer), `authApi` for requests that
+  need a login (its interceptor turns `UNAUTHORIZED` into `authStore.sessionExpired()`). Both send
   `CONTRACTS_VERSION` in `CONTRACTS_VERSION_HEADER`, and the socket in `auth.contractsVersion`; the
-  server refuses any other version (409 / `connect_error` `CONTRACTS_MISMATCH`, contracts skill in
-  movalu-ws), and `contractsStore.reportMismatch()` asks once for a reload through
+  server refuses any other version (`CONTRACTS_MISMATCH`, contracts skill in movalu-ws), and `contractsStore.reportMismatch()` asks once for a reload through
   the confirm dialog, undismissable (dialogs.md). Parse every response
-  with its contract schema; turn errors into text the way `resolveError` in `src/stores/auth.ts`
-  does.
+  with its contract schema.
+- **Errors are read by code, never by status or message.** Every server error is an `ApiError`
+  (contracts' catalog): `src/api/errors.ts` → `toApiError` reads it from a failed request,
+  `hasErrorCode` checks one, `errorText` gives the visitor's text from i18n `errors.<code>`
+  (`NETWORK` when the server sent none). A new code in the contracts needs its text in every locale
+  file. A socket refusal carries it as `connect_error` `data`, a failed ack as `error`.
+- **A 5xx shows one toast** (`watchServerError` in `src/api/index.ts`, fixed toast id, so a burst
+  of failures is one toast); the caller still gets the rejection. A request with no answer at all
+  shows nothing: the socket going down already shows as `offline` in `OnlineUsers`.
 - Only routes under `MainLayout` have a socket: it connects in the layout's setup and disconnects
   on unmount. Pages under `DefaultLayout` (404) have none.
 - `AlphabetLetter` shows vote counts by the user's decision, but the server sends none yet. Don't
   invent counts in the app or rules for what wins: the community decides.
 - `src/components/Votes.vue` sends `vote:cast` for its `target` with `emitWithAck` under a 5 s
-  `timeout` (an outdated server never answers) and parses the reply with `voteResultSchema`:
-  `401` asks the visitor to log in; any other failure or a timeout shows an error.
+  `timeout` (an outdated server never answers) and parses the reply with `voteResultSchema`; a
+  failure or a timeout shows `errorText`.
 - **Icons are `@lucide/vue`** components, imported one by one and sized with Tailwind. Find names
   with `grep -i "@component @name.*<keyword>" node_modules/@lucide/vue/dist/lucide-vue.d.ts`.
 - A scoped `<style>` that uses `@apply` needs `@reference "tailwindcss";` first

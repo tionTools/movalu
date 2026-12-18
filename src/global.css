@@ -51,6 +51,7 @@
   --ring: light-dark(oklch(0.708 0 0), oklch(0.556 0 0));
   --border-inverted: light-dark(oklch(1 0 0), oklch(0.145 0 0));
   --indicator-online: var(--color-green-600);
+  --indicator-offline: var(--color-red-600);
   --overlay: light-dark(oklch(0 0 0 / 0.3), oklch(0 0 0 / 0.5));
   --alert-success-foreground: light-dark(var(--color-green-600), var(--color-green-400));
   --alert-info-foreground: light-dark(var(--color-sky-500), var(--color-sky-400));
@@ -93,6 +94,7 @@
   --color-ring: var(--ring);
   --color-border-inverted: var(--border-inverted);
   --color-indicator-online: var(--indicator-online);
+  --color-indicator-offline: var(--indicator-offline);
   --color-overlay: var(--overlay);
   --color-alert-success-foreground: var(--alert-success-foreground);
   --color-alert-info-foreground: var(--alert-info-foreground);

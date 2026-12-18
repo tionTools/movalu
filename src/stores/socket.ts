@@ -2,13 +2,15 @@ import { ref, shallowRef } from 'vue'
 import { defineStore } from 'pinia'
 import { io } from 'socket.io-client'
 import type { AppSocket } from '@/types/socket'
-import { CONTRACTS_MISMATCH, CONTRACTS_VERSION, type HandshakeAuth } from '@movalution/contracts'
+import { apiErrorSchema, CONTRACTS_VERSION, type HandshakeAuth } from '@movalution/contracts'
 import { useClientStore } from '@/stores/client'
 import { useContractsStore } from '@/stores/contracts'
 
 export const useSocketStore = defineStore('socket', () => {
   const socket = shallowRef<AppSocket | null>(null)
   const connected = ref(false)
+  /** Not connected yet, and socket.io is still trying (it retries without limit until the server refuses). */
+  const connecting = ref(false)
   const connectError = ref<string | null>(null)
 
   const connectedListeners = new Set<(socket: AppSocket) => void>()
@@ -39,21 +41,28 @@ export const useSocketStore = defineStore('socket', () => {
       // retries: 3
     })
     socket.value = s
+    connecting.value = true
 
     connectedListeners.forEach((listener) => listener(s))
 
     s.on('connect', () => {
       connected.value = true
+      connecting.value = false
       connectError.value = null
     })
     s.on('disconnect', () => {
       connected.value = false
+      connecting.value = s.active
       disconnectedListeners.forEach((listener) => listener())
     })
     s.on('connect_error', (err) => {
       console.error('Connection error:', err)
       connected.value = false
-      if (err.message === CONTRACTS_MISMATCH) useContractsStore().reportMismatch()
+      connecting.value = s.active
+      const refusal = apiErrorSchema.safeParse((err as { data?: unknown }).data)
+      if (refusal.success && refusal.data.code === 'CONTRACTS_MISMATCH') {
+        useContractsStore().reportMismatch()
+      }
 
       if (s.active) return
       connectError.value = err.message
@@ -64,6 +73,7 @@ export const useSocketStore = defineStore('socket', () => {
     socket.value?.disconnect()
     socket.value = null
     connected.value = false
+    connecting.value = false
     connectError.value = null
   }
 
@@ -73,6 +83,7 @@ export const useSocketStore = defineStore('socket', () => {
       return
     }
     connectError.value = null
+    connecting.value = true
     socket.value.disconnect()
     socket.value.connect()
   }
@@ -80,6 +91,7 @@ export const useSocketStore = defineStore('socket', () => {
   return {
     socket,
     connected,
+    connecting,
     connectError,
     onConnected,
     onDisconnected,

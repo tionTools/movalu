@@ -16,7 +16,7 @@ Paths are under `src`.
     its own after the usual time; an undismissable one stays, with no countdown, until its action
     is clicked. **Write every alert so it still works as a toast**: short title, the action's
     label as its only button, nothing that needs the dialog's layout.
-  - Story: `Features/ConfirmDialog` (logout, a failing action, undismissable, the 409-while-open
+  - Story: `Features/ConfirmDialog` (logout, a failing action, undismissable, the `CONTRACTS_MISMATCH`-while-open
     case).
 - **Every form dialog is a `FormDialog`** (`components/form-dialog`); never re-implement
   click-outside or confirm handling per dialog. The form inside calls

@@ -1,4 +1,4 @@
-# Layout: header and account menu
+# Layout: header, online users and account menu
 
 - `src/components/app-header/AppHeader.vue` — the site header, built step by step. Three blocks in a
   `grid-cols-[1fr_auto_1fr]` inside `container`, so the menu stays centred whatever the sides hold:
@@ -9,6 +9,15 @@
   header stays pinned; scrolling up or reaching the top brings the bar back. Only `transform` moves
   (no layout shift), animated under `motion-safe:` only. The bar's height and the translate change
   together.
+- `src/components/online-users/OnlineUsers.vue` — who is online, for the top bar; reads the
+  socket, presence and mouse stores, no props. Connected: `DotPulse` and `N онлайн`, or while
+  watching the cursors' avatars (at most 7, the rest as `+N`; `online` is not used then: it counts
+  the whole site, the cursors only your page), and an icon `Button` (`aria-pressed`,
+  `MousePointer2` / `MousePointer2Off`) that toggles the cursors. Not connected: a red `DotPulse`,
+  `офлайн` and a reconnect button that shows `loading` while `socketStore.connecting` (socket.io
+  retries on its own without limit, so it spins until the server answers or refuses). Story:
+  `Features/OnlineUsers`; it sets the stores with `watch` on its props, not `watchEffect`, which
+  would track the patched state and undo the story's own changes.
 - `src/components/account/AccountMenu.vue` — the header's login state, read from `authStore`, no
   props. While `authStore.checking` (the first `/me`) it shows a skeleton, never "Log in", so a
   returning visitor doesn't see it flash. Events `login` ("Log in") and `settings` (the avatar's

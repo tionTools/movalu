@@ -1,5 +1,15 @@
 {
   "home": {
     "toAlphabet": "Go to the alphabet"
+  },
+  "errors": {
+    "VALIDATION_FAILED": "The server rejected the request.",
+    "HANDSHAKE_INVALID": "Could not connect to the server.",
+    "UNAUTHORIZED": "Log in to continue.",
+    "LOGIN_FAILED": "Sign-in failed. Please try again.",
+    "NOT_FOUND": "Not found.",
+    "CONTRACTS_MISMATCH": "Movalution has been updated. Reload the page.",
+    "INTERNAL": "Something went wrong on the server. Please try later.",
+    "NETWORK": "The server is not responding. Check your connection."
   }
 }

@@ -111,21 +111,18 @@ at 3, 4, 6, 9 and 12 columns, picked by container width (28, 40, 56, 72rem); not
 
 `src/components/ui/avatar/` — one size (12px), an optional image (`src`), **no name or initials**.
 **A visitor's colour has one source: `avatarColor(id)`** (`avatar/useAvatarColor.ts`), a pure hash
-of the id over the avatar palette. Everything that shows a visitor (the avatar in `OnlineUsers`,
+of the id over the avatar palette. Everything that shows a visitor (the avatar in `OnlineUsers` (layout.md),
 their cursor) takes it from there, so the same person has the same colour everywhere; never
 adjust a colour for its neighbours. To keep equal colours apart in a stack, reorder with
 `spreadByAvatarColor`. The background comes from `useAvatarColor(id)`, a stable hash over the avatar palette
 (`--avatar-*` tokens in `global.css`, eight hues; no gray, which reads as an absent user). Never colour an
 avatar outside that palette. Stacked avatars are separated by `ring-2 ring-border-inverted` a token that follows the page background in both themes.
 
-## OnlineUsers
+## DotPulse
 
-`src/components/ui/online-users/` — who is online, for the header; one compact size. Not itself a
-button: beside the display sits an icon `Button` (`aria-pressed`; the icon shows the action:
-`MousePointer2` to show, `MousePointer2Off` to hide) that toggles the others' cursors through `v-model:watching`. Off: the count from
-`presence:online` (`N онлайн`) after a pulsing `bg-indicator-online` dot (`motion-safe:` only). On: the avatars of `cursors` from `mouse:snapshot`, at most
-`ONLINE_AVATARS_MAX` (7), and the rest of `cursors` as `+N`. **While watching, `online` is not
-used**: it counts the whole site, the cursors only your page. Stacked avatars keep the `ring-border-inverted` cutout. At `online` 0 the dot is a static gray one, the button is disabled, and `watching` drops back to `false`.
+`src/components/ui/dot-pulse/` — a status dot (`status`: `online` → `bg-indicator-online`,
+`offline` → `bg-indicator-offline`) with a ping ring (`pulse`, on by default, `motion-safe:` only).
+Decorative (`aria-hidden`): the text beside it states the status. Story: `UI/DotPulse`.
 
 ## VisitorTag and RemoteCursor
 

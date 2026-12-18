@@ -1,11 +1,11 @@
 import { ref } from 'vue'
 import { defineStore } from 'pinia'
-import { api, isUnauthorized } from '@/api'
+import { api } from '@/api'
+import { errorText, hasErrorCode, toApiError } from '@/api/errors'
 import { useSocketStore } from '@/stores/socket'
 import {
   loginResponseSchema,
   meResponseSchema,
-  validationErrorSchema,
   type AuthProvider,
   type LoginInput,
 } from '@movalution/contracts'
@@ -27,7 +27,7 @@ export const useAuthStore = defineStore('auth', () => {
       avatar.value = me.avatar
     } catch (e) {
       clearAccount()
-      if (!isUnauthorized(e)) error.value = resolveError(e)
+      if (!hasErrorCode(e, 'UNAUTHORIZED')) error.value = errorText(toApiError(e))
     } finally {
       checking.value = false
     }
@@ -40,16 +40,11 @@ export const useAuthStore = defineStore('auth', () => {
     try {
       const body: LoginInput = { provider, token }
       const res = await api.post('login', body)
-      const data = loginResponseSchema.parse(res.data)
-
-      if (data.status === 'ok') {
-        await fetchMe()
-        useSocketStore().reconnect()
-      } else {
-        error.value = 'Authorization failed'
-      }
+      loginResponseSchema.parse(res.data)
+      await fetchMe()
+      useSocketStore().reconnect()
     } catch (e) {
-      error.value = resolveError(e)
+      error.value = errorText(toApiError(e))
     } finally {
       pending.value = false
     }
@@ -83,7 +78,7 @@ export const useAuthStore = defineStore('auth', () => {
       if (typeof google !== 'undefined') google.accounts.id.disableAutoSelect()
       useSocketStore().reconnect()
     } catch (e) {
-      error.value = resolveError(e)
+      error.value = errorText(toApiError(e))
       throw e
     } finally {
       pending.value = false
@@ -104,12 +99,3 @@ export const useAuthStore = defineStore('auth', () => {
     sessionExpired,
   }
 })
-
-function resolveError(e: unknown) {
-  const body = (e as { response?: { data?: unknown } }).response?.data
-  const validation = validationErrorSchema.safeParse(body)
-  if (validation.success) {
-    return validation.data.message
-  }
-  return e instanceof Error ? e.message : 'Request failed'
-}
