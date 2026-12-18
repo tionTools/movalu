@@ -13,7 +13,7 @@ const label = computed(() =>
 </script>
 
 <template>
-  <Button :aria-label="label" :title="label" icon variant="ghost" @click="toggle">
+  <Button :aria-label="label" :title="label" icon variant="ghost" size="sm" @click="toggle">
     <Moon v-if="scheme === 'dark'" />
     <Sun v-else />
   </Button>

@@ -9,9 +9,9 @@ const cells = [...UKRAINIAN_LETTERS, APOSTROPHE]
 </script>
 
 <template>
-  <!-- scroll-mt-12: scrolling down hides the top bar, so only the h-12 header stays over it. -->
-  <section :id="ALPHABET_SECTION_ID" class="container scroll-mt-12 py-4">
-    <AlphabetGrid class="[--alphabet-height:calc(100dvh-3rem-2rem)]">
+  <!-- scroll-mt-16: scrolling down hides the top bar, so only the h-16 header stays over it. -->
+  <section :id="ALPHABET_SECTION_ID" class="container scroll-mt-16 py-4">
+    <AlphabetGrid class="[--alphabet-height:calc(100svh-4rem-2rem)]">
       <div
         v-for="cell in cells"
         :key="cell"

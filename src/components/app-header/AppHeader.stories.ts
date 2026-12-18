@@ -18,7 +18,7 @@ type Story = StoryObj<typeof meta>
  * The site header, built up step by step; the old `Header.vue` stays in the app until it's done.
  * Three blocks: the logo, the menu (`#menu`) centred, the actions (`#actions`) on the right.
  * The menu items and the Log in button are placeholders. The lines below make the page scroll.
- * Scroll down: the empty top bar slides away and the header stays pinned; scroll up: it returns.
+ * Scroll down: the top bar (theme toggle) slides away and the header stays pinned; scroll up: it returns.
  */
 export const Default: Story = {
   render: (args) => ({
@@ -29,8 +29,10 @@ export const Default: Story = {
         <template #menu>
           <a v-for="item in menu" :key="item" href="#" class="text-sm hover:underline">{{ item }}</a>
         </template>
-        <template #actions>
+        <template #top-bar>
           <ThemeToggle />
+        </template>
+        <template #actions>
           <Button size="sm">Log in</Button>
         </template>
       </AppHeader>

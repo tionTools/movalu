@@ -34,7 +34,7 @@ const props = defineProps<{
   --gap: 0.5rem;
   --cell-width: calc((100cqw - (var(--columns) - 1) * var(--gap)) / var(--columns));
   --fit-height: calc(
-    (var(--alphabet-height, 100dvh) - (var(--rows) - 1) * var(--gap)) / var(--rows)
+    (var(--alphabet-height, 100svh) - (var(--rows) - 1) * var(--gap)) / var(--rows)
   );
 
   display: grid;

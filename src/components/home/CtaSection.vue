@@ -18,7 +18,7 @@ function goToAlphabet() {
 
 <template>
   <section
-    class="container flex min-h-[calc(100dvh-5rem)] flex-col items-center justify-center gap-6 py-16 text-center"
+    class="container flex min-h-[calc(100svh-5rem)] flex-col items-center justify-center gap-6 py-16 text-center"
   >
     <h1 class="max-w-2xl text-4xl font-medium text-balance sm:text-5xl">
       Choose how Ukrainian is written in Latin letters

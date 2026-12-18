@@ -33,12 +33,12 @@ onUnmounted(() => {
     <AppHeader>
       <template #top-bar>
         <OnlineUsers />
+        <ThemeToggle />
       </template>
       <template #menu>
         <a v-for="item in menu" :key="item" href="#" class="text-sm hover:underline">{{ item }}</a>
       </template>
       <template #actions>
-        <ThemeToggle />
         <AccountMenu @login="openLogin" @settings="openSettings" />
       </template>
     </AppHeader>

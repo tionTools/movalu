@@ -84,7 +84,7 @@ order), **the apostrophe** (not a letter, but it needs a Latin form too), **then
 (stats or other visuals; never between letters). 36 fills every row
 at 3, 4, 6, 9 and 12 columns, picked by container width (28, 40, 56, 72rem); nothing else is used.
 - **A cell stays between 4:3 and square** (never taller than wide, never stretched): rows share
-  the height the caller allows through `--alphabet-height` (default `100dvh`) within those bounds,
+  the height the caller allows through `--alphabet-height` (default `100svh`) within those bounds,
   so wide layouts fit on screen and narrow ones scroll.
 - The apostrophe and the 2 free slots always share the last row, so the free slots may merge into
   one wide cell (`col-span-2`) in every layout. Never span rows: the cells above are letters.
@@ -109,7 +109,11 @@ at 3, 4, 6, 9 and 12 columns, picked by container width (28, 40, 56, 72rem); not
 
 ## Avatar
 
-`src/components/ui/avatar/` — one size (12px), an optional image (`src`), **no name or initials**.
+`src/components/ui/avatar/` — two sizes. `xs` (default, 12px): only the colour, for anonymous
+visitors (online avatars, `VisitorTag`). `xl` (36px, two letters fit): a person — their picture (`src`); without one
+(or while it loads or if it fails) the initials of the first and last word of `name`
+(`useAvatarInitials`); without a name the `User` icon. Text is white, dark on the light hues
+(`yellow`, `pink`). Without `id` the colour comes from `avatarColor(name)`.
 **A visitor's colour has one source: `avatarColor(id)`** (`avatar/useAvatarColor.ts`), a pure hash
 of the id over the avatar palette. Everything that shows a visitor (the avatar in `OnlineUsers` (layout.md),
 their cursor) takes it from there, so the same person has the same colour everywhere; never

@@ -2,10 +2,10 @@
 
 - `src/components/app-header/AppHeader.vue` — the site header, built step by step. Three blocks in a
   `grid-cols-[1fr_auto_1fr]` inside `container`, so the menu stays centred whatever the sides hold:
-  `#logo` (defaults to `Logo`), `#menu` (in a `<nav>`), `#actions` (login, theme toggle).
+  `#logo` (defaults to `Logo`), `#menu` (in a `<nav>`), `#actions` (the account menu).
 - The whole block is `sticky top-0`: a top bar (`h-8`, the header's `bg-muted`; content through
-  the `#top-bar` slot, right-aligned — `OnlineUsers` in `MainLayout`) above the
-  header (`h-12`). Scrolling down moves the block up by the bar's height (`-translate-y-8`), so the
+  the `#top-bar` slot, right-aligned — `OnlineUsers` and `ThemeToggle` in `MainLayout`, `sm` buttons to fit the bar) above the
+  header (`h-16`). Scrolling down moves the block up by the bar's height (`-translate-y-8`), so the
   header stays pinned; scrolling up or reaching the top brings the bar back. Only `transform` moves
   (no layout shift), animated under `motion-safe:` only. The bar's height and the translate change
   together.
@@ -27,8 +27,10 @@
 - Home page (`pages/home/Page.vue`): `components/home/CtaSection.vue` (its button scrolls to the
   alphabet, smoothly unless reduced motion) and `components/home/AlphabetSection.vue`
   (`AlphabetGrid` with `UKRAINIAN_LETTERS` and `APOSTROPHE`). Anything scrolled to sits under the
-  sticky header: offset it by the header alone (`scroll-mt-12`), as scrolling down hides the top
-  bar; the alphabet's `--alphabet-height` subtracts the same `3rem`. Change them with the header.
+  sticky header: offset it by the header alone (`scroll-mt-16`), as scrolling down hides the top
+  bar; the alphabet's `--alphabet-height` subtracts the same `4rem`. Change them with the header.
+  Heights from the viewport use `svh`, not `dvh`: mobile browsers update `dvh` when a scroll ends
+  (the address bar hides or shows), and the page jumps.
 - Legal pages `/privacy` and `/terms` (`pages/legal/`, wrapped in `components/legal/LegalArticle.vue`)
   are what Google's brand verification checks, linked from the footer. The privacy text states
   what the code does with data; a change to that (stored fields, cookies, where votes go) updates
