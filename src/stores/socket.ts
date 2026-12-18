@@ -2,6 +2,8 @@ import { ref, shallowRef } from 'vue'
 import { defineStore } from 'pinia'
 import { io } from 'socket.io-client'
 import type { AppSocket } from '@/types/socket'
+import { CONTRACTS_MISMATCH, CONTRACTS_VERSION, type HandshakeAuth } from '@movalution/contracts'
+import { useContractsStore } from '@/stores/contracts'
 
 export const useSocketStore = defineStore('socket', () => {
   const socket = shallowRef<AppSocket | null>(null)
@@ -27,6 +29,7 @@ export const useSocketStore = defineStore('socket', () => {
 
     const s: AppSocket = io(import.meta.env.VITE_WS_URL, {
       withCredentials: true,
+      auth: { contractsVersion: CONTRACTS_VERSION } satisfies HandshakeAuth,
       // retries: 3
     })
     socket.value = s
@@ -44,6 +47,7 @@ export const useSocketStore = defineStore('socket', () => {
     s.on('connect_error', (err) => {
       console.error('Connection error:', err)
       connected.value = false
+      if (err.message === CONTRACTS_MISMATCH) useContractsStore().reportMismatch()
 
       if (s.active) return
       connectError.value = err.message

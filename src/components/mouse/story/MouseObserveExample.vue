@@ -53,7 +53,7 @@ watchEffect(() => (props.moving ? resume() : pause()))
 </script>
 
 <template>
-  <MouseObserve>
+  <MouseObserve class="min-h-screen">
     <div class="p-4 text-sm text-muted-foreground">Others' cursors are drawn over the page</div>
   </MouseObserve>
 </template>

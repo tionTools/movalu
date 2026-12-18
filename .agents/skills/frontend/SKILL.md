@@ -56,12 +56,17 @@ commands serve the latest version, which may differ from the pinned one.
   `AlertDialog` may open over a `Dialog` and stays outside `useDialog`.
 - **Wire types and schemas come only from `@movalution/contracts`** (`AGENTS.md` → Backend
   contracts). The package is published from the server repo; the frontend sees a change only after
-  `pnpm contracts:update` (latest version, then `type-check`), committed with `package.json` and `pnpm-lock.yaml`
+  `pnpm contracts:update` (latest version, then `type-check`; then warn about Storybook's cache,
+  storybook.md), committed with `package.json` and `pnpm-lock.yaml`
   (`pnpm-workspace.yaml` lists it in `minimumReleaseAgeExclude`, so a fresh version installs at
   once).
 - HTTP goes through `src/api` (xior with `credentials: 'include'`): `api` for requests a guest may
   make (`me`, `login`, `logout`; a 401 there is an answer), `authApi` for requests that need a
-  login (its interceptor turns a 401 into `authStore.sessionExpired()`). Parse every response
+  login (its interceptor turns a 401 into `authStore.sessionExpired()`). Both send
+  `CONTRACTS_VERSION` in `CONTRACTS_VERSION_HEADER`, and the socket in `auth.contractsVersion`; the
+  server refuses any other version (409 / `connect_error` `CONTRACTS_MISMATCH`, contracts skill in
+  movalu-ws), which sets `contractsStore.mismatch` and opens the undismissable
+  `ContractsMismatchDialog` (reload). Parse every response
   with its contract schema; turn errors into text the way `resolveError` in `src/stores/auth.ts`
   does.
 - Only routes under `MainLayout` have a socket: it connects in the layout's setup and disconnects

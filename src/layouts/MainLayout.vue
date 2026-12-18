@@ -3,6 +3,7 @@ import Footer from '@/components/Footer.vue'
 import { AppHeader } from '@/components/app-header'
 import ThemeToggle from '@/components/theme/ThemeToggle.vue'
 import AccountMenu from '@/components/account/AccountMenu.vue'
+import ContractsMismatchDialog from '@/components/dialogs/ContractsMismatchDialog.vue'
 import LoginDialog from '@/components/dialogs/LoginDialog.vue'
 import SettingsDialog from '@/components/dialogs/SettingsDialog.vue'
 import { useDialog } from '@/composables/useDialog'
@@ -68,6 +69,7 @@ onUnmounted(() => {
 
     <LoginDialog @login="authStore.login" />
     <SettingsDialog />
+    <ContractsMismatchDialog />
   </MouseObserve>
 </template>
 

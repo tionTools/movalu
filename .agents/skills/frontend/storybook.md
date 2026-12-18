@@ -17,4 +17,8 @@ Storybook (`.storybook/`) runs on the app's own `vite.config.ts`:
 - Every story gets a fresh Pinia (`setup` in `.storybook/preview.ts`).
 - Tailwind classes that appear only in a story added while the server runs aren't generated until a
   restart (or a touch of `src/global.css`).
+- **After `pnpm contracts:update`, warn the user to clear Storybook's cache** if it is running:
+  it keeps a prebundled copy of `@movalution/contracts` and serves the old version, so a new
+  export fails in the browser (`does not provide an export named …`). Stop it,
+  `rm -rf node_modules/.cache/storybook`, start `pnpm storybook` again. Never restart it yourself.
 - `esbuild`'s install script is allowed in `pnpm-workspace.yaml` (`allowBuilds`); Storybook needs it.

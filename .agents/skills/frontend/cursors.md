@@ -10,6 +10,8 @@ Paths are under `src`.
 - Only subscribers (`mouse:subscribe`) receive cursors; every connected client sends them.
 - Each cursor is a `RemoteCursor` (ui-kit.md) for the `Cursor`'s id: the same object and colour as
   in `OnlineUsers`, so a visitor's cursor and avatar always match.
+- `MouseObserve` clips the cursors to its own box (`relative overflow-clip`), so whoever wraps it
+  gives it the page's height (`min-h-screen` in `MainLayout` and the story), or they vanish.
 - Story: `Features/MouseObserve` (`components/mouse/story/`) fakes the socket by `$patch`ing the
   stores (`connected`, `watching`, `cursors`) and moving the cursors on a timer.
 - Known open problems — different viewport sizes or zoom misplace cursors, off-screen cursors are
