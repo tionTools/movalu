@@ -27,7 +27,7 @@ type Story = StoryObj<typeof meta>
 /**
  * Who is online, for the header. Off: the count from `presence:online`. The button beside it
  * toggles the others' cursors (`v-model:watching`); while on, their avatars (`mouse:snapshot`),
- * at most 7, and the rest of `online` as "+N".
+ * at most 7, and the rest of `cursors` as "+N"; `online` plays no part then.
  */
 export const Default: Story = {
   args: {

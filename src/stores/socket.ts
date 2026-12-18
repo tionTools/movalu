@@ -3,6 +3,7 @@ import { defineStore } from 'pinia'
 import { io } from 'socket.io-client'
 import type { AppSocket } from '@/types/socket'
 import { CONTRACTS_MISMATCH, CONTRACTS_VERSION, type HandshakeAuth } from '@movalution/contracts'
+import { useClientStore } from '@/stores/client'
 import { useContractsStore } from '@/stores/contracts'
 
 export const useSocketStore = defineStore('socket', () => {
@@ -29,7 +30,12 @@ export const useSocketStore = defineStore('socket', () => {
 
     const s: AppSocket = io(import.meta.env.VITE_WS_URL, {
       withCredentials: true,
-      auth: { contractsVersion: CONTRACTS_VERSION } satisfies HandshakeAuth,
+      // A function, so every reconnect (login, logout) sends the current page and viewport.
+      auth: (send) =>
+        send({
+          contractsVersion: CONTRACTS_VERSION,
+          client: useClientStore().info(),
+        } satisfies HandshakeAuth),
       // retries: 3
     })
     socket.value = s

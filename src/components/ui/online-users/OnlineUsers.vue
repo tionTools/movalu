@@ -29,10 +29,11 @@ watch(
   { immediate: true },
 )
 
+const cursors = computed(() => props.cursors ?? [])
 const shown = computed(() =>
-  spreadByAvatarColor((props.cursors ?? []).slice(0, ONLINE_AVATARS_MAX), (cursor) => cursor.id),
+  spreadByAvatarColor(cursors.value.slice(0, ONLINE_AVATARS_MAX), (cursor) => cursor.id),
 )
-const rest = computed(() => Math.max(props.online - shown.value.length, 0))
+const rest = computed(() => cursors.value.length - shown.value.length)
 </script>
 
 <template>

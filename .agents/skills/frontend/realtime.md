@@ -8,6 +8,12 @@ Paths are under `src`.
   in `socketStore.onDisconnected(cb)`. `onConnected` also fires at once when a socket already
   exists, so the order stores are created in doesn't matter. Pattern: `stores/presence.ts`.
 - Emit through `socketStore.socket?.emit(...)`; the socket can be `null`.
+- **What the server knows about the tab** (`ClientInfo`: route, viewport, pointer) lives in
+  `stores/client.ts`. The handshake's `auth` is a function that reads it, so every reconnect sends
+  the current values; changes go as `client:update` with only the changed field (viewport
+  debounced). The route is the router's name and params **without `locale`**: one page in every
+  language (i18n.md). It reads `router.currentRoute`, not `useRoute()`, as the auth function runs
+  outside any component.
 - Validate payloads that originate from other users with the contract schema even though they pass
   through the server (`stores/mouse.ts`).
 

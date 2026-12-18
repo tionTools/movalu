@@ -1,7 +1,8 @@
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import { defineStore } from 'pinia'
 import { mousePositionSchema } from '@movalution/contracts'
 import type { Cursor, CursorLeft, MousePosition } from '@movalution/contracts'
+import { useClientStore } from '@/stores/client'
 import { useSocketStore } from '@/stores/socket'
 
 export const useMouseStore = defineStore('mouse', () => {
@@ -39,6 +40,14 @@ export const useMouseStore = defineStore('mouse', () => {
     socket.on('mouse:moved', handleMoved)
     socket.on('mouse:left', handleLeft)
   })
+
+  // The server moves a subscriber to the new page and sends its snapshot; the old cursors go now.
+  watch(
+    () => useClientStore().routeKey,
+    () => {
+      cursors.value = []
+    },
+  )
 
   socketStore.onDisconnected(() => {
     cursors.value = []

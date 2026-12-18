@@ -8,6 +8,9 @@ Paths are under `src`.
 - Positions are **page coordinates** (`useMouse`, scroll included), sent throttled and only while
   the window has focus. Others' cursors are drawn at the same page coordinates.
 - Only subscribers (`mouse:subscribe`) receive cursors; every connected client sends them.
+- **Cursors are per page** (route name and params, not the URL): a subscriber sees only visitors on
+  its route. On navigation the store clears its cursors at once; the server keeps the
+  subscription, moves it to the new page and sends that page's snapshot (server skill).
 - Each cursor is a `RemoteCursor` (ui-kit.md) for the `Cursor`'s id: the same object and colour as
   in `OnlineUsers`, so a visitor's cursor and avatar always match.
 - `MouseObserve` clips the cursors to its own box (`relative overflow-clip`), so whoever wraps it

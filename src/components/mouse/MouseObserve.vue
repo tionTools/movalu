@@ -38,11 +38,6 @@ watch([x, y], throttleFn)
         }"
       />
     </template>
-
-    <div v-if="isConnected" class="fixed bg-gray-300 bottom-0 left-0 pointer-events-none">
-      <pre>x: {{ x }}, y:{{ y }}</pre>
-      <pre>x: {{ mouse.x }}, y:{{ mouse.y }}</pre>
-    </div>
   </div>
 </template>
 

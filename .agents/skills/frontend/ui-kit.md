@@ -124,9 +124,8 @@ avatar outside that palette. Stacked avatars are separated by `ring-2 ring-borde
 button: beside the display sits an icon `Button` (`aria-pressed`; the icon shows the action:
 `MousePointer2` to show, `MousePointer2Off` to hide) that toggles the others' cursors through `v-model:watching`. Off: the count from
 `presence:online` (`N онлайн`) after a pulsing `bg-indicator-online` dot (`motion-safe:` only). On: the avatars of `cursors` from `mouse:snapshot`, at most
-`ONLINE_AVATARS_MAX` (7), and the rest of `online` as `+N`. The snapshot holds only visitors who
-have moved their mouse, never yourself; `+N` is `online` minus the avatars shown, so it counts you
-and those who have not moved. Stacked avatars keep the `ring-border-inverted` cutout. At `online` 0 the dot is a static gray one, the button is disabled, and `watching` drops back to `false`.
+`ONLINE_AVATARS_MAX` (7), and the rest of `cursors` as `+N`. **While watching, `online` is not
+used**: it counts the whole site, the cursors only your page. Stacked avatars keep the `ring-border-inverted` cutout. At `online` 0 the dot is a static gray one, the button is disabled, and `watching` drops back to `false`.
 
 ## VisitorTag and RemoteCursor
 
