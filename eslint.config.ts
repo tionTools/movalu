@@ -2,6 +2,7 @@ import { globalIgnores } from 'eslint/config'
 import { defineConfigWithVueTs, vueTsConfigs } from '@vue/eslint-config-typescript'
 import pluginVue from 'eslint-plugin-vue'
 import pluginOxlint from 'eslint-plugin-oxlint'
+import pluginBetterTailwind from 'eslint-plugin-better-tailwindcss'
 import skipFormatting from 'eslint-config-prettier/flat'
 
 // To allow more languages other than `ts` in `.vue` files, uncomment the following lines:
@@ -23,6 +24,14 @@ export default defineConfigWithVueTs(
   ...pluginOxlint.buildFromOxlintConfigFile('.oxlintrc.json'),
 
   skipFormatting,
+
+  {
+    name: 'app/tailwind',
+    files: ['src/**/*.{vue,ts}', '.storybook/**/*.ts'],
+    plugins: { 'better-tailwindcss': pluginBetterTailwind },
+    settings: { 'better-tailwindcss': { entryPoint: 'src/global.css' } },
+    rules: { 'better-tailwindcss/enforce-canonical-classes': 'error' },
+  },
 
   {
     name: 'app/layer-ui',

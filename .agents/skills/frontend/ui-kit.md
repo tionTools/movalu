@@ -26,7 +26,9 @@ through `class`, e.g. a breakpoint-dependent `h-6 md:h-8`; a fixed size only thr
 where the type leaves a contract open (AGENTS.md → Comments).
 
 ESLint enforces the `ui` and `lib` boundaries (`app/layer-ui`, `app/layer-lib` in
-`eslint.config.ts`).
+`eslint.config.ts`). It also keeps Tailwind classes in their canonical form (`app/tailwind`,
+`eslint-plugin-better-tailwindcss`, the same suggestions the editor's Tailwind extension shows):
+`pnpm lint` rewrites them, a freshly added shadcn component included, so lint after adding one.
 
 **No barrel files**, except one `index.ts` per folder under `components/ui/` (shadcn-vue
 convention): it exports the components and their `cva` variants. Cross-folder imports go through

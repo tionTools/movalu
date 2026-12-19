@@ -40,7 +40,7 @@ const duration = computed(() => props.duration ?? DEFAULT_DURATION_MS)
         toast: cn(
           'items-start gap-2 rounded-2xl border-0 bg-popover p-4 text-popover-foreground shadow-md',
           Number.isFinite(duration) &&
-            'bg-linear-to-r from-(--toast-bar) to-(--toast-bar) bg-size-[100%_3px] bg-bottom-left bg-no-repeat [--toast-bar:var(--color-muted-foreground)] motion-safe:animate-[toast-countdown_var(--toast-duration)_linear_both] motion-reduce:bg-none data-[expanded=true]:[animation-play-state:paused] data-[type=error]:[--toast-bar:var(--color-alert-failed-foreground)] data-[type=info]:[--toast-bar:var(--color-alert-info-foreground)] data-[type=success]:[--toast-bar:var(--color-alert-success-foreground)] data-[type=warning]:[--toast-bar:var(--color-alert-warning-foreground)]',
+            'bg-linear-to-r from-(--toast-bar) to-(--toast-bar) bg-size-[100%_3px] bg-bottom-left bg-no-repeat [--toast-bar:var(--color-muted-foreground)] motion-safe:animate-[toast-countdown_var(--toast-duration)_linear_both] motion-reduce:bg-none data-[expanded=true]:paused data-[type=error]:[--toast-bar:var(--color-alert-failed-foreground)] data-[type=info]:[--toast-bar:var(--color-alert-info-foreground)] data-[type=success]:[--toast-bar:var(--color-alert-success-foreground)] data-[type=warning]:[--toast-bar:var(--color-alert-warning-foreground)]',
         ),
         icon: 'h-6',
         content: 'flex-1 gap-0',
