@@ -20,6 +20,13 @@ const mouseStore = useMouseStore()
 socketStore.$patch({ connected: true })
 mouseStore.$patch({ watching: true })
 
+// Every other visitor is logged in; the rest are guests.
+const NAMES: Cursor['profile'][] = [
+  { name: 'Олена Петренко', emailMask: 'ol***o@g***.com', colorKey: 'a1b2' },
+  { name: 'Тарас', emailMask: 'ta***s@u***.net', colorKey: 'c3d4' },
+  { name: 'Mariia Koval', emailMask: 'ma***l@g***.com', colorKey: 'e5f6' },
+]
+
 function place(index: number, time: number): Cursor['position'] {
   const angle = time / 1500 + (index * 2 * Math.PI) / props.visitors
   const radius = 80 + index * 25
@@ -31,10 +38,14 @@ function place(index: number, time: number): Cursor['position'] {
 
 watchEffect(() => {
   mouseStore.$patch({
-    cursors: Array.from({ length: props.visitors }, (_, i) => ({
-      id: `visitor-${i + 1}`,
-      position: place(i, 0),
-    })),
+    cursors: Array.from(
+      { length: props.visitors },
+      (_, i): Cursor => ({
+        id: `visitor-${i + 1}`,
+        position: place(i, 0),
+        profile: NAMES[i % 2 === 0 ? i / 2 : -1] ?? null,
+      }),
+    ),
   })
 })
 

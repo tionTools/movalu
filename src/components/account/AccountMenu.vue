@@ -42,7 +42,12 @@ function confirmLogout() {
     <DropdownMenu v-else>
       <DropdownMenuTrigger as-child>
         <Button variant="ghost" size="lg" icon class="rounded-full" aria-label="Account">
-          <Avatar size="xl" :src="authStore.avatar" :name="authStore.name" />
+          <Avatar
+            size="xl"
+            :id="authStore.colorKey"
+            :src="authStore.avatar"
+            :name="authStore.name"
+          />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" :side-offset="8">

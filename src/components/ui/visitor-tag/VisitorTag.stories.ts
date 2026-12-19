@@ -8,13 +8,19 @@ const meta = {
   argTypes: {
     id: { control: 'text' },
     label: { control: 'text' },
+    detail: { control: 'text' },
   },
 } satisfies Meta<typeof VisitorTag>
 
 export default meta
 type Story = StoryObj<typeof meta>
 
-/** A visitor: their avatar and a label, the id until the server sends something better. */
+/** A logged-in visitor: avatar, name and, muted, the masked email. */
 export const Default: Story = {
-  args: { id: 'pXq3vR8mT2kL0aB9AAAB' },
+  args: { id: 'a1b2', label: 'Олена Петренко', detail: 'ol***o@g***.com' },
+}
+
+/** A guest. */
+export const Guest: Story = {
+  args: { id: 'pXq3vR8mT2kL0aB9AAAB', label: 'Гість' },
 }

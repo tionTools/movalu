@@ -12,6 +12,7 @@ const props = defineProps<{
   class?: HTMLAttributes['class']
   id: KeyUser
   label?: string
+  detail?: string
 }>()
 
 const color = useAvatarColor(() => props.id)
@@ -28,6 +29,6 @@ const color = useAvatarColor(() => props.id)
       :style="{ color: `var(--avatar-${color})` }"
       aria-hidden="true"
     />
-    <VisitorTag :id="props.id" :label="props.label" class="ml-3" />
+    <VisitorTag :id="props.id" :label="props.label" :detail="props.detail" class="ml-3" />
   </span>
 </template>

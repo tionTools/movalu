@@ -5,7 +5,7 @@ import { computed } from 'vue'
 import { Avatar, spreadByAvatarColor } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { DotPulse } from '@/components/ui/dot-pulse'
-import { useMouseStore } from '@/stores/mouse'
+import { cursorColorKey, useMouseStore } from '@/stores/mouse'
 import { usePresenceStore } from '@/stores/presence'
 import { useSocketStore } from '@/stores/socket'
 
@@ -16,7 +16,7 @@ const presenceStore = usePresenceStore()
 const mouseStore = useMouseStore()
 
 const shown = computed(() =>
-  spreadByAvatarColor(mouseStore.cursors.slice(0, AVATARS_MAX), (cursor) => cursor.id),
+  spreadByAvatarColor(mouseStore.cursors.slice(0, AVATARS_MAX), cursorColorKey),
 )
 const rest = computed(() => mouseStore.cursors.length - shown.value.length)
 </script>
@@ -49,7 +49,7 @@ const rest = computed(() => mouseStore.cursors.length - shown.value.length)
         <span class="flex -space-x-1">
           <Avatar
             v-for="cursor in shown"
-            :id="cursor.id"
+            :id="cursorColorKey(cursor)"
             :key="cursor.id"
             class="ring-2 ring-border-inverted"
           />

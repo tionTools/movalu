@@ -11,5 +11,8 @@
     "CONTRACTS_MISMATCH": "Movalution has been updated. Reload the page.",
     "INTERNAL": "Something went wrong on the server. Please try later.",
     "NETWORK": "The server is not responding. Check your connection."
+  },
+  "cursors": {
+    "guest": "Guest"
   }
 }

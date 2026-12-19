@@ -2,11 +2,13 @@
 import { computed, shallowRef, watch } from 'vue'
 import { useMouse, useThrottleFn, useWindowFocus } from '@vueuse/core'
 import { RemoteCursor } from '@/components/ui/remote-cursor'
-import { useMouseStore } from '@/stores/mouse'
+import { useI18n } from 'vue-i18n'
+import { cursorColorKey, useMouseStore } from '@/stores/mouse'
 import { useSocketStore } from '@/stores/socket'
 
 const socketStore = useSocketStore()
 const mouseStore = useMouseStore()
+const { t } = useI18n()
 
 const isConnected = computed(() => socketStore.connected && mouseStore.watching)
 
@@ -30,8 +32,10 @@ watch([x, y], throttleFn)
     <template v-if="isConnected">
       <RemoteCursor
         v-for="cursor in mouseStore.cursors"
-        :id="cursor.id"
+        :id="cursorColorKey(cursor)"
         :key="cursor.id"
+        :label="cursor.profile?.name ?? t('cursors.guest')"
+        :detail="cursor.profile?.emailMask"
         class="cursor-dot"
         :style="{
           transform: `translate3d(${cursor.position.x}px, ${cursor.position.y}px, 0)`,

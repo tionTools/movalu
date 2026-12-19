@@ -1,14 +1,28 @@
 import { ref, watch } from 'vue'
 import { defineStore } from 'pinia'
 import { mousePositionSchema } from '@movalution/contracts'
-import type { Cursor, CursorLeft, MousePosition } from '@movalution/contracts'
+import type {
+  Cursor,
+  CursorLeft,
+  CursorMove,
+  CursorProfile,
+  KeyUser,
+  MousePosition,
+  PublicProfile,
+} from '@movalution/contracts'
 import { useClientStore } from '@/stores/client'
 import { useSocketStore } from '@/stores/socket'
+
+export function cursorColorKey(cursor: Cursor) {
+  return cursor.profile?.colorKey ?? cursor.id
+}
 
 export const useMouseStore = defineStore('mouse', () => {
   const socketStore = useSocketStore()
   const cursors = ref<Cursor[]>([])
   const watching = ref(false)
+  // The server sends a newcomer's profile just before its first move.
+  const pendingProfiles = new Map<KeyUser, PublicProfile>()
 
   function handleSnapshot(snapshot: Cursor[]) {
     cursors.value = snapshot.filter(
@@ -16,7 +30,16 @@ export const useMouseStore = defineStore('mouse', () => {
     )
   }
 
-  function handleMoved({ id, position }: Cursor) {
+  function handleProfile({ id, profile }: CursorProfile) {
+    const cursor = cursors.value.find((c) => c.id === id)
+    if (cursor) {
+      cursor.profile = profile
+    } else {
+      pendingProfiles.set(id, profile)
+    }
+  }
+
+  function handleMoved({ id, position }: CursorMove) {
     const result = mousePositionSchema.safeParse(position)
     if (!result.success) return
 
@@ -24,11 +47,13 @@ export const useMouseStore = defineStore('mouse', () => {
     if (cursor) {
       cursor.position = result.data
     } else {
-      cursors.value.push({ id, position: result.data })
+      cursors.value.push({ id, position: result.data, profile: pendingProfiles.get(id) ?? null })
+      pendingProfiles.delete(id)
     }
   }
 
   function handleLeft({ id }: CursorLeft) {
+    pendingProfiles.delete(id)
     const index = cursors.value.findIndex((c) => c.id === id)
     if (index !== -1) {
       cursors.value.splice(index, 1)
@@ -38,6 +63,7 @@ export const useMouseStore = defineStore('mouse', () => {
   socketStore.onConnected((socket) => {
     socket.on('mouse:snapshot', handleSnapshot)
     socket.on('mouse:moved', handleMoved)
+    socket.on('mouse:profile', handleProfile)
     socket.on('mouse:left', handleLeft)
   })
 
@@ -46,6 +72,7 @@ export const useMouseStore = defineStore('mouse', () => {
     () => useClientStore().routeKey,
     () => {
       cursors.value = []
+      pendingProfiles.clear()
     },
   )
 

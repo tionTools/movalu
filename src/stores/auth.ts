@@ -17,6 +17,7 @@ export const useAuthStore = defineStore('auth', () => {
   const authorized = ref(false)
   const name = ref<string>()
   const avatar = ref<string>()
+  const colorKey = ref<string>()
 
   async function fetchMe() {
     try {
@@ -25,6 +26,7 @@ export const useAuthStore = defineStore('auth', () => {
       authorized.value = true
       name.value = me.name
       avatar.value = me.avatar
+      colorKey.value = me.colorKey
     } catch (e) {
       clearAccount()
       if (!hasErrorCode(e, 'UNAUTHORIZED')) error.value = errorText(toApiError(e))
@@ -54,6 +56,7 @@ export const useAuthStore = defineStore('auth', () => {
     authorized.value = false
     name.value = undefined
     avatar.value = undefined
+    colorKey.value = undefined
   }
 
   /** The server rejected the session on a request that needs a login. */
@@ -92,6 +95,7 @@ export const useAuthStore = defineStore('auth', () => {
     authorized,
     name,
     avatar,
+    colorKey,
     fetchMe,
     login,
     reset,

@@ -9,6 +9,7 @@ const props = defineProps<{
   class?: HTMLAttributes['class']
   id: KeyUser
   label?: string
+  detail?: string
 }>()
 </script>
 
@@ -23,6 +24,9 @@ const props = defineProps<{
     data-slot="visitor-tag"
   >
     <Avatar :id="props.id" />
-    <span class="truncate">{{ props.label ?? props.id }}</span>
+    <span class="truncate">
+      {{ props.label ?? props.id }}
+      <span v-if="props.detail" class="text-muted-foreground">{{ props.detail }}</span>
+    </span>
   </span>
 </template>

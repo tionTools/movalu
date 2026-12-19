@@ -11,8 +11,14 @@ Paths are under `src`.
 - **Cursors are per page** (route name and params, not the URL): a subscriber sees only visitors on
   its route. On navigation the store clears its cursors at once; the server keeps the
   subscription, moves it to the new page and sends that page's snapshot (server skill).
-- Each cursor is a `RemoteCursor` (ui-kit.md) for the `Cursor`'s id: the same object and colour as
-  in `OnlineUsers`, so a visitor's cursor and avatar always match.
+- Each cursor is a `RemoteCursor` (ui-kit.md) coloured by `cursorColorKey(cursor)`
+  (`stores/mouse.ts`): the account's `colorKey`, or the connection id for a guest. `OnlineUsers`
+  and the account menu (`MeResponse.colorKey`) use the same key, so a logged-in visitor has one
+  colour in every tab, session and place. The tag shows the profile's name and, muted, the masked
+  email; a guest is `cursors.guest` ("Гість").
+- Whose a cursor is comes from `mouse:snapshot` and `mouse:profile` (a newcomer's profile arrives
+  just before its first `mouse:moved`, so the store keeps it until the cursor appears; a name
+  change arrives the same way). `mouse:moved` carries the position alone.
 - `MouseObserve` clips the cursors to its own box (`relative overflow-clip`), so whoever wraps it
   gives it the page's height (`min-h-screen` in `MainLayout` and the story), or they vanish.
 - Story: `Features/MouseObserve` (`components/mouse/story/`) fakes the socket by `$patch`ing the

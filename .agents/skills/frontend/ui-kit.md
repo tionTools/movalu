@@ -125,7 +125,8 @@ visitors (online avatars, `VisitorTag`). `xl` (36px, two letters fit): a person 
 (`useAvatarInitials`); without a name the `User` icon. Text is white, dark on the light hues
 (`yellow`, `pink`). Without `id` the colour comes from `avatarColor(name)`.
 **A visitor's colour has one source: `avatarColor(id)`** (`avatar/useAvatarColor.ts`), a pure hash
-of the id over the avatar palette. Everything that shows a visitor (the avatar in `OnlineUsers` (layout.md),
+of the id over the avatar palette; the id passed is the account's `colorKey` when there is one
+(cursors.md). Everything that shows a visitor (the avatar in `OnlineUsers` (layout.md),
 their cursor) takes it from there, so the same person has the same colour everywhere; never
 adjust a colour for its neighbours. To keep equal colours apart in a stack, reorder with
 `spreadByAvatarColor`. The background comes from `useAvatarColor(id)`, a stable hash over the avatar palette
@@ -140,8 +141,8 @@ Decorative (`aria-hidden`): the text beside it states the status. Story: `UI/Dot
 
 ## VisitorTag and RemoteCursor
 
-- `src/components/ui/visitor-tag/` — a visitor as a pill: their `Avatar` and a `label`, which
-  falls back to the id (`KeyUser`) until the server sends something better. Not a badge.
+- `src/components/ui/visitor-tag/` — a visitor as a pill: their `Avatar`, a `label` (falls back to
+  the id) and an optional muted `detail` (the masked email). Not a badge.
 - `src/components/ui/remote-cursor/` — another visitor's cursor: `MousePointer2` (the icon of the
   `OnlineUsers` toggle) filled with the visitor's `--avatar-*` colour, their `VisitorTag` always
   below it. Positioning stays with the caller (`components/mouse/MouseObserve.vue`).
