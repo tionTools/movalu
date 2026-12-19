@@ -1,6 +1,6 @@
 ---
 name: frontend-deploy
-description: Use when changing movalu's .github/workflows (deploy.yml, ci.yml) or the CI checks, adding a frontend environment variable, or anything about how the frontend runs in production (the ENV secret, PACKAGES_TOKEN, the build on the server).
+description: Use when changing movalu's .github/workflows (deploy.yml, ci.yml, purge-cache.yml), purging the Cloudflare cache or the CI checks, adding a frontend environment variable, or anything about how the frontend runs in production (the ENV secret, PACKAGES_TOKEN, the build on the server).
 ---
 
 `.github/workflows/deploy.yml` runs on every push to `main` and on manual dispatch, and copies the
@@ -13,6 +13,15 @@ build to the server over SSH (repo variables `SSH_HOST`, `SSH_USERNAME`, `SSH_PO
   `pnpm build` reads that file too.
 - Installing `@movalution/contracts` from GitHub Packages uses the `PACKAGES_TOKEN` secret.
 - The built `dist` replaces `~/tion.tools/movalu` on the server.
+- **Cloudflare caches `public/` files for 30 days** (`cache-control: max-age=2592000`): they keep
+  their names, so a replaced one is served stale until it is purged (below). Built assets are
+  hashed and unaffected.
+- **Purging:** `.github/workflows/purge-cache.yml`, run by hand (Actions → Purge Cloudflare cache).
+  Input: space-separated paths, or empty for every file in `public/`. It purges only those URLs
+  on `https://movalu.tion.tools`, in batches of 30, never `purge_everything`: the `tion.tools`
+  zone serves other sites too. Needs the secret `CLOUDFLARE_API_TOKEN` (a token with only Zone →
+  Cache Purge on `tion.tools`) and the variable `CLOUDFLARE_ZONE_ID`. Browsers keep their own
+  copy for the same 30 days, which a purge doesn't reach.
 
 ## Checks gate the deploy
 
