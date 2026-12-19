@@ -7,6 +7,7 @@ const prefixed = LOCALES.filter((locale) => locale !== DEFAULT_LOCALE).join('|')
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
+  scrollBehavior: (_to, _from, savedPosition) => savedPosition ?? { top: 0 },
   routes: [
     {
       // One set of pages for every language: the prefix only sets the locale.

@@ -54,6 +54,16 @@ that barrel; within a folder, relative imports.
 - It renders `type="button"` by default; don't repeat it. Pass `type="submit"` for forms.
 - Example in the app: `src/components/theme/ThemeToggle.vue`.
 
+## Input
+
+`src/components/ui/input/` — a text field; sizes `default` (h-9) and `sm` (h-8). The ring, hover,
+focus and error states live on the host `div` (`data-slot="input"`), not on the `<input>`: they
+key off `has-[input:…]`. Attributes go to the inner `<input>` (`inheritAttrs: false`); `class`
+goes to the host. Invalid: `invalid` or `aria-invalid`. Icons and hints go in the `leading` and
+`trailing` slots. By default the field is set up for identifiers and single letters (no
+spellcheck, no autocapitalise or autocorrect); `prose` turns them on for free text. The autofill
+tint is painted on the host in `global.css` (`[data-slot='input']`), so the padding matches.
+
 ## AlphabetLetter
 
 `src/components/ui/alphabet/` — one letter of the alphabet, a `Button` (`outline`) so it is
