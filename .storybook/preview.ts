@@ -2,6 +2,7 @@ import { type Preview, setup } from '@storybook/vue3-vite'
 import { createPinia } from 'pinia'
 
 import { i18n } from '../src/i18n'
+import '../src/i18n/zod'
 
 import '../src/global.css'
 

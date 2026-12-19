@@ -1,13 +1,8 @@
 <script setup lang="ts">
 import { watch } from 'vue'
 
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog'
+import ProfileForm from '@/components/account/ProfileForm.vue'
+import { FormDialog } from '@/components/form-dialog'
 import { useDialog } from '@/composables/useDialog'
 import { useAuthStore } from '@/stores/auth'
 
@@ -23,12 +18,8 @@ watch(
 </script>
 
 <template>
-  <Dialog v-model:open="isOpen">
-    <DialogContent>
-      <DialogHeader>
-        <DialogTitle>Settings</DialogTitle>
-        <DialogDescription>Your account settings come later.</DialogDescription>
-      </DialogHeader>
-    </DialogContent>
-  </Dialog>
+  <FormDialog :open="isOpen" @close="close">
+    <template #title>Settings</template>
+    <ProfileForm @saved="close" />
+  </FormDialog>
 </template>

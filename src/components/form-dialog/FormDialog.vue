@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
 
+import { useEventListener } from '@vueuse/core'
+
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { useConfirmStore } from '@/stores/confirm'
 
@@ -46,6 +48,12 @@ async function attemptClose() {
 
 // Cancel button inside the form triggers this through the shared state.
 onCloseRequested(attemptClose)
+
+// Reloading or leaving the site while dirty: the browser asks with its own dialog, whose text
+// can't be changed.
+useEventListener(window, 'beforeunload', (event) => {
+  if (open && isDirty.value) event.preventDefault()
+})
 </script>
 
 <template>

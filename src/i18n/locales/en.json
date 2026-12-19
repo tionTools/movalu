@@ -14,5 +14,18 @@
   },
   "cursors": {
     "guest": "Guest"
+  },
+  "validation": {
+    "required": "This field can't be empty",
+    "tooShort": "At least {minimum} characters",
+    "tooLong": "At most {maximum} characters"
+  },
+  "session": {
+    "expired": {
+      "title": "Your session has ended",
+      "description": "Log in again to continue.",
+      "login": "Log in",
+      "later": "Later"
+    }
   }
 }

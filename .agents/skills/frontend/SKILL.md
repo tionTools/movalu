@@ -17,6 +17,7 @@ calling UI work done.
 | [theming.md](theming.md) | colours, fonts, tokens, the light/dark scheme, `dark:` classes, stacking (z-index layers), page container width |
 | [storybook.md](storybook.md) | writing a story, running Storybook |
 | [dialogs.md](dialogs.md) | a dialog, an alert or confirmation, a form in a dialog, unsaved changes |
+| [forms.md](forms.md) | any form, a form field, validation (vee-validate, Zod) |
 | [realtime.md](realtime.md) | any socket event, a new feature store, auth state, the socket lifecycle |
 | [cursors.md](cursors.md) | the shared cursors overlay or its toggle |
 | [i18n.md](i18n.md) | any user-facing text, a translation, a route or link (locale prefix), `<html lang>` |
@@ -63,7 +64,8 @@ commands serve the latest version, which may differ from the pinned one.
   once).
 - HTTP goes through `src/api` (xior with `credentials: 'include'`): `api` for requests a guest may
   make (`me`, `login`, `logout`; `UNAUTHORIZED` there is an answer), `authApi` for requests that
-  need a login (its interceptor turns `UNAUTHORIZED` into `authStore.sessionExpired()`). Both send
+  need a login (its interceptor turns `UNAUTHORIZED` into `authStore.sessionExpired()`: the
+  account is cleared, the socket reconnects and a "session ended" alert offers to log in, once). Both send
   `CONTRACTS_VERSION` in `CONTRACTS_VERSION_HEADER`, and the socket in `auth.contractsVersion`; the
   server refuses any other version (`CONTRACTS_MISMATCH`, contracts skill in movalu-ws), and `contractsStore.reportMismatch()` asks once for a reload through
   the confirm dialog, undismissable (dialogs.md). Parse every response

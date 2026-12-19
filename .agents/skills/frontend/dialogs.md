@@ -21,12 +21,13 @@ Paths are under `src`.
 - **Every form dialog is a `FormDialog`** (`components/form-dialog`); never re-implement
   click-outside or confirm handling per dialog. The form inside calls
   `useFormDialog(isDirty, isBusy)` and closes through `requestClose()`. While dirty, click-outside
-  does nothing and the X, Escape and Cancel ask "Discard unsaved changes?"; while busy nothing
-  closes it.
+  does nothing, the X, Escape and Cancel ask "Discard unsaved changes?", and reloading or leaving
+  the site gets the browser's own `beforeunload` prompt; while busy nothing closes it.
+- Settings (`dialogs/SettingsDialog.vue`) is a `FormDialog` with `account/ProfileForm.vue`: the
+  name, saved by `authStore.updateProfile` (`PATCH /me`); on success the dialog closes.
 - **A confirm button never auto-closes:** use a plain `Button`, not `AlertDialogAction`; reka's
   action closes on click and races the caller's own close (`ConfirmDialog.vue`).
 - Example: `Patterns/FormDialog` story (`components/form-dialog/story/`).
 
 Not ported yet: `DialogForm` and `DeleteDialog` (need an `Alert` component), route-navigation
-blocking while a form is dirty (`useNavigationBlock`; no routed forms yet), and an `Input` (the
-story uses a raw `<input>`).
+blocking while a form is dirty (`useNavigationBlock`; no routed forms yet).

@@ -14,5 +14,18 @@
   },
   "cursors": {
     "guest": "Гість"
+  },
+  "validation": {
+    "required": "Поле не може бути порожнім",
+    "tooShort": "Щонайменше символів: {minimum}",
+    "tooLong": "Максимум символів: {maximum}"
+  },
+  "session": {
+    "expired": {
+      "title": "Сесія закінчилась",
+      "description": "Увійдіть ще раз, щоб продовжити.",
+      "login": "Увійти",
+      "later": "Пізніше"
+    }
   }
 }
