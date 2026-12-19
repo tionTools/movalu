@@ -13,8 +13,8 @@ Dependencies point one way: pages → features → `components/<feature>` → `c
 - **`src/components/ui/<name>/`** — presentation only: markup, styling, a11y, interaction. Everything
   arrives through props, models and events. No stores, sockets or `api`; types of
   server data come from `@movalution/contracts` (type imports only); static files (images, the logo) from `src/assets/`.
-- **`src/components/<feature>/`** — pieces with app logic (stores, socket, api). They compose `ui`,
-  never the reverse.
+- **`src/components/<feature>/`** — pieces with app logic (stores, socket, api). They compose
+  `ui`, never the reverse. Every store, a feature's too, is in `src/stores/`.
 - `pages/` only imports and lays out.
 
 A component that only renders what its props give it belongs in `components/ui/`, even when it is
@@ -126,7 +126,7 @@ visitors (online avatars, `VisitorTag`). `xl` (36px, two letters fit): a person 
 (`yellow`, `pink`). Without `id` the colour comes from `avatarColor(name)`.
 **A visitor's colour has one source: `avatarColor(id)`** (`avatar/useAvatarColor.ts`), a pure hash
 of the id over the avatar palette; the id passed is the account's `colorKey` when there is one
-(cursors.md). Everything that shows a visitor (the avatar in `OnlineUsers` (layout.md),
+(cursors.md). Everything that shows a visitor (the avatars in `MouseToggle` (layout.md),
 their cursor) takes it from there, so the same person has the same colour everywhere; never
 adjust a colour for its neighbours. To keep equal colours apart in a stack, reorder with
 `spreadByAvatarColor`. The background comes from `useAvatarColor(id)`, a stable hash over the avatar palette
@@ -144,7 +144,7 @@ Decorative (`aria-hidden`): the text beside it states the status. Story: `UI/Dot
 - `src/components/ui/visitor-tag/` — a visitor as a pill: their `Avatar`, a `label` (falls back to
   the id) and an optional muted `detail` (the masked email). Not a badge.
 - `src/components/ui/remote-cursor/` — another visitor's cursor: `MousePointer2` (the icon of the
-  `OnlineUsers` toggle) filled with the visitor's `--avatar-*` colour, their `VisitorTag` always
+  `MouseToggle` button) filled with the visitor's `--avatar-*` colour, their `VisitorTag` always
   below it. Positioning stays with the caller (`components/mouse/MouseObserve.vue`).
 
 ## Logo and Skeleton

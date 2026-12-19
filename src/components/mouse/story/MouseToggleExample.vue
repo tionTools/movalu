@@ -1,38 +1,32 @@
 <script setup lang="ts">
 import { watch } from 'vue'
 
-import { useMouseStore } from '@/stores/mouse'
+import OnlineCount from '@/components/presence/OnlineCount.vue'
 import { usePresenceStore } from '@/stores/presence'
 import { useSocketStore } from '@/stores/socket'
 
-import OnlineUsers from '../OnlineUsers.vue'
+import MouseToggle from '../MouseToggle.vue'
+import { useMouseStore } from '@/stores/mouse'
 
 const props = defineProps<{
-  state: 'online' | 'offline' | 'reconnecting'
-  online: number
   cursors: number
   watching: boolean
+  /** Fill the slot with presence's `OnlineCount`, as the header does. */
+  presence: boolean
 }>()
 
 const socketStore = useSocketStore()
 const presenceStore = usePresenceStore()
 const mouseStore = useMouseStore()
 
-// No server here: the buttons change the stores the way the server's answers would.
+// No server here: the button changes the store the way the server's answer would.
 mouseStore.toggle = () => mouseStore.$patch({ watching: !mouseStore.watching })
-socketStore.reconnect = () => {
-  socketStore.$patch({ connecting: true })
-  setTimeout(() => socketStore.$patch({ connecting: false, connected: true }), 1500)
-}
 
 watch(
   () => ({ ...props }),
   () => {
-    socketStore.$patch({
-      connected: props.state === 'online',
-      connecting: props.state === 'reconnecting',
-    })
-    presenceStore.$patch({ online: props.online })
+    socketStore.$patch({ connected: true })
+    presenceStore.$patch({ online: 12 })
     mouseStore.$patch({
       watching: props.watching,
       cursors: Array.from({ length: props.cursors }, (_, i) => ({
@@ -48,6 +42,8 @@ watch(
 
 <template>
   <div class="flex p-4">
-    <OnlineUsers />
+    <MouseToggle>
+      <OnlineCount v-if="presence" />
+    </MouseToggle>
   </div>
 </template>

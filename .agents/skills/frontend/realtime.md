@@ -6,7 +6,9 @@ Paths are under `src`.
   (`types/socket.ts`). Never call `io()` anywhere else.
 - A feature store attaches its listeners through `socketStore.onConnected(cb)` and resets its state
   in `socketStore.onDisconnected(cb)`. `onConnected` also fires at once when a socket already
-  exists, so the order stores are created in doesn't matter. Pattern: `stores/presence.ts`.
+  exists, but events sent before the listener is attached are lost: a feature store must be
+  created before the socket connects (a component that uses it mounts whatever the socket's
+  state, layout.md). Pattern: `stores/presence.ts`.
 - Emit through `socketStore.socket?.emit(...)`; the socket can be `null`.
 - **What the server knows about the tab** (`ClientInfo`: route, viewport, pointer) lives in
   `stores/client.ts`. The handshake's `auth` is a function that reads it, so every reconnect sends
@@ -22,8 +24,8 @@ Paths are under `src`.
 - The token lives only in the server's httpOnly `token` cookie; the frontend never sees it.
 - After login or logout, call `socketStore.reconnect()`: the handshake is the only moment the
   cookie reaches the socket server.
-- `presence:online` counts every connection, this tab included; the UI shows
-  `presenceStore.others` (online − 1), since `mouse:snapshot` never has the visitor's own cursor.
+- `presence:online` counts every connection, this tab included; the store keeps
+  `online` as that minus one (others only), since `mouse:snapshot` never has the visitor's own cursor.
 - Everyone connects, guests included (they count as online). **The login state is
   `authStore.authorized`** (boolean), from `GET /me` (200 = logged in with `name`/`avatar`, `UNAUTHORIZED` = guest; `fetchMe()` at start in `MainLayout` and
   after a login; cleared on logout; also gives `name` and `avatar` for the account menu).

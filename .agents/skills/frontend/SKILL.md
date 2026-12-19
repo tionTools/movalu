@@ -77,11 +77,16 @@ commands serve the latest version, which may differ from the pinned one.
   file. A socket refusal carries it as `connect_error` `data`, a failed ack as `error`.
 - **A 5xx shows one toast** (`watchServerError` in `src/api/index.ts`, fixed toast id, so a burst
   of failures is one toast); the caller still gets the rejection. A request with no answer at all
-  shows nothing: the socket going down already shows as `offline` in `OnlineUsers`.
+  shows nothing: the socket going down already shows as `offline` in `ConnectionStatus`.
 - **Every server feature can be switched off on its own** (cursors, presence, votes, …). A
   component or store built on one feature hides itself when that feature is off; one that uses
-  two must keep the other part working (e.g. `OnlineUsers` without cursors still shows the online
-  count, only the cursors button goes). Don't merge features into one state or one flow.
+  two must keep the other part working. **A feature's components live in one folder**
+  (`components/mouse/`: components and stories) and its store in `src/stores/` with all stores
+  (`stores/mouse.ts`), so removing it is deleting the folder, the store and its lines in
+  `MainLayout`. Where two features share a place, one gives the other a slot
+  instead of reading its store: `MouseToggle` shows its slot (presence's `OnlineCount`) while not
+  watching and its avatars while watching (layout.md). Don't merge features into one state or one
+  flow.
 - Only routes under `MainLayout` have a socket: it connects in the layout's setup and disconnects
   on unmount. Pages under `DefaultLayout` (404) have none.
 - `AlphabetLetter` shows vote counts by the user's decision, but the server sends none yet. Don't

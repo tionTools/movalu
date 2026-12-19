@@ -6,7 +6,9 @@ import AccountMenu from '@/components/account/AccountMenu.vue'
 import LoginDialog from '@/components/dialogs/LoginDialog.vue'
 import SettingsDialog from '@/components/dialogs/SettingsDialog.vue'
 import { useDialog } from '@/composables/useDialog'
-import OnlineUsers from '@/components/online-users/OnlineUsers.vue'
+import ConnectionStatus from '@/components/connection/ConnectionStatus.vue'
+import MouseToggle from '@/components/mouse/MouseToggle.vue'
+import OnlineCount from '@/components/presence/OnlineCount.vue'
 import { onUnmounted } from 'vue'
 import { useAuthStore } from '@/stores/auth'
 import { useSocketStore } from '@/stores/socket'
@@ -32,7 +34,10 @@ onUnmounted(() => {
   <MouseObserve class="min-h-screen flex flex-col main-bg">
     <AppHeader>
       <template #top-bar>
-        <OnlineUsers />
+        <ConnectionStatus />
+        <MouseToggle>
+          <OnlineCount />
+        </MouseToggle>
         <ThemeToggle />
       </template>
       <template #menu>

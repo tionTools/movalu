@@ -4,20 +4,30 @@
   `grid-cols-[1fr_auto_1fr]` inside `container`, so the menu stays centred whatever the sides hold:
   `#logo` (defaults to `Logo`), `#menu` (in a `<nav>`), `#actions` (the account menu).
 - The whole block is `sticky top-0`: a top bar (`h-8`, the header's `bg-muted`; content through
-  the `#top-bar` slot, right-aligned — `OnlineUsers` and `ThemeToggle` in `MainLayout`, `sm` buttons to fit the bar) above the
+  the `#top-bar` slot, right-aligned — `ConnectionStatus`, `MouseToggle` (with `OnlineCount` in its slot) and `ThemeToggle` in `MainLayout`, `sm` buttons to fit the bar) above the
   header (`h-16`). Scrolling down moves the block up by the bar's height (`-translate-y-8`), so the
   header stays pinned; scrolling up or reaching the top brings the bar back. Only `transform` moves
   (no layout shift), animated under `motion-safe:` only. The bar's height and the translate change
   together.
-- `src/components/online-users/OnlineUsers.vue` — who is online, for the top bar; reads the
-  socket, presence and mouse stores, no props. Connected: `DotPulse` and `N онлайн`, or while
-  watching the cursors' avatars (at most 7, the rest as `+N`; `online` is not used then: it counts
-  the whole site, the cursors only your page), and an icon `Button` (`aria-pressed`,
-  `MousePointer2` / `MousePointer2Off`) that toggles the cursors. Not connected: a red `DotPulse`,
-  `офлайн` and a reconnect button that shows `loading` while `socketStore.connecting` (socket.io
-  retries on its own without limit, so it spins until the server answers or refuses). Story:
-  `Features/OnlineUsers`; it sets the stores with `watch` on its props, not `watchEffect`, which
-  would track the patched state and undo the story's own changes.
+- The top bar's status is three pieces, one per feature, each reading only its own store and
+  hiding its own content while the socket is down unless it is about the socket. **A piece is
+  mounted whatever the socket's state** (it hides inside, never behind a parent's `v-if
+  connected`): its store attaches socket listeners in setup, and created after the connection it
+  misses the first broadcast (`presence:online`).
+  - `components/connection/ConnectionStatus.vue` (the socket): only while not connected — a red
+    `DotPulse`, `офлайн` and a reconnect button that shows `loading` while
+    `socketStore.connecting` (socket.io retries on its own without limit, so it spins until the
+    server answers or refuses).
+  - `components/presence/OnlineCount.vue` (presence): `DotPulse` and `N онлайн`.
+  - `components/mouse/MouseToggle.vue` (cursors): its slot (the header puts `OnlineCount` there)
+    while not watching, the cursors' avatars instead while watching (at most 7, the rest as `+N`;
+    the site-wide count would mislead then: the cursors are only your page), and an icon `Button`
+    (`aria-pressed`, `MousePointer2` / `MousePointer2Off`). Presence off: only the button. Cursors
+    off: `MainLayout` shows `OnlineCount` alone.
+
+  Stories `Features/ConnectionStatus`, `Features/OnlineCount`, `Features/MouseToggle` set the
+  stores with `watch` on their props, not `watchEffect`, which would track the patched state and
+  undo the story's own changes.
 - `src/components/account/AccountMenu.vue` — the header's login state, read from `authStore`, no
   props. While `authStore.checking` (the first `/me`) it shows a skeleton, never "Log in", so a
   returning visitor doesn't see it flash. Events `login` ("Log in") and `settings` (the avatar's

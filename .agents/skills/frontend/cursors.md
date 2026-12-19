@@ -2,8 +2,9 @@
 
 Paths are under `src`.
 
-- Overlay: `components/mouse/MouseObserve.vue` (wraps `MainLayout`); toggle: the
-  `OnlineUsers` button in the header top bar (layout.md, `mouseStore.toggle`); state: `stores/mouse.ts`. Server side:
+- Overlay: `components/mouse/MouseObserve.vue` (wraps `MainLayout`); toggle:
+  `components/mouse/MouseToggle.vue` in the header top bar (layout.md, `mouseStore.toggle`);
+  state: `stores/mouse.ts`; the rest of the feature is in `components/mouse/`. Server side:
   the server's mouse feature.
 - Positions are **page coordinates** (`useMouse`, scroll included), sent throttled and only while
   the window has focus. Others' cursors are drawn at the same page coordinates.
@@ -12,8 +13,8 @@ Paths are under `src`.
   its route. On navigation the store clears its cursors at once; the server keeps the
   subscription, moves it to the new page and sends that page's snapshot (server skill).
 - Each cursor is a `RemoteCursor` (ui-kit.md) coloured by `cursorColorKey(cursor)`
-  (`stores/mouse.ts`): the account's `colorKey`, or the connection id for a guest. `OnlineUsers`
-  and the account menu (`MeResponse.colorKey`) use the same key, so a logged-in visitor has one
+  (`stores/mouse.ts`): the account's `colorKey`, or the connection id for a guest.
+  `MouseToggle`'s avatars and the account menu (`MeResponse.colorKey`) use the same key, so a logged-in visitor has one
   colour in every tab, session and place. The tag shows the profile's name and, muted, the masked
   email; a guest is `cursors.guest` ("Гість").
 - Whose a cursor is comes from `mouse:snapshot` and `mouse:profile` (a newcomer's profile arrives
