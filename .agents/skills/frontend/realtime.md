@@ -38,4 +38,8 @@ Paths are under `src`.
   the default removes it on unmount, and the dialog unmounts the button on every close.
 - Logout calls `google.accounts.id.disableAutoSelect()` (when the GIS script is loaded), so Google
   doesn't sign the visitor straight back in; never `revoke` there — that disconnects the app.
+- **Changes are optimistic** (server skill, "Account data"): others see a new name at once; saving
+  it takes a while and may fail. A **delivery feature** (not built) will bring such failures to the
+  author over the socket: its own isolated store that registers a pending action and waits for the
+  answer. Its design is to be discussed when it is built.
 - Ask before building on any notion of user identity — the server identifies users by `socket.id`.

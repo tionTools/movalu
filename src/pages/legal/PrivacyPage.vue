@@ -5,7 +5,7 @@ const REPO = 'https://github.com/tionTools/movalu'
 </script>
 
 <template>
-  <LegalArticle title="Privacy Policy" updated="2026-12-18">
+  <LegalArticle title="Privacy Policy" updated="2026-12-20">
     <p>
       Movalution is an open-source, community-driven project exploring a Latin alphabet for
       Ukrainian. This policy explains what data the website collects, why, and what happens to it.
@@ -102,10 +102,6 @@ const REPO = 'https://github.com/tionTools/movalu'
         <a href="https://myaccount.google.com/connections" rel="noopener"
           >myaccount.google.com/connections</a
         >.
-      </li>
-      <li>
-        To have your votes removed, open an issue in the
-        <a :href="`${REPO}/issues`" rel="noopener">project repository</a>.
       </li>
     </ul>
 
