@@ -27,12 +27,7 @@ const rest = computed(() => mouseStore.cursors.length - shown.value.length)
     <template v-if="socketStore.connected">
       <span v-if="mouseStore.watching" class="flex items-center px-1">
         <span class="flex -space-x-1">
-          <Avatar
-            v-for="cursor in shown"
-            :id="cursorColorKey(cursor)"
-            :key="cursor.id"
-            class="ring-2 ring-border-inverted"
-          />
+          <Avatar v-for="cursor in shown" :id="cursorColorKey(cursor)" :key="cursor.id" />
         </span>
         <span v-if="rest > 0" class="ml-1 text-xs tabular-nums text-muted-foreground"
           >+{{ rest }}</span

@@ -50,8 +50,10 @@ function confirmLogout() {
           />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" :side-offset="8">
-        <DropdownMenuLabel v-if="authStore.name">{{ authStore.name }}</DropdownMenuLabel>
+      <DropdownMenuContent align="end" :side-offset="8" class="max-w-64">
+        <DropdownMenuLabel v-if="authStore.name" class="truncate">{{
+          authStore.name
+        }}</DropdownMenuLabel>
         <DropdownMenuSeparator v-if="authStore.name" />
         <DropdownMenuItem @select="emit('settings')">
           <Settings />

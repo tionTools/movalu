@@ -133,7 +133,7 @@ their cursor) takes it from there, so the same person has the same colour everyw
 adjust a colour for its neighbours. To keep equal colours apart in a stack, reorder with
 `spreadByAvatarColor`. The background comes from `useAvatarColor(id)`, a stable hash over the avatar palette
 (`--avatar-*` tokens in `global.css`, eight hues; no gray, which reads as an absent user). Never colour an
-avatar outside that palette. Stacked avatars are separated by `ring-2 ring-border-inverted` a token that follows the page background in both themes.
+avatar outside that palette. `Avatar` has its own `ring-2`, so a list adds none: `xs` in the page background's colour, parting stacked avatars (on another surface the caller passes that surface's, `VisitorTag`: `ring-popover`); `xl` in the person's own colour, so it shows around their picture.
 
 ## DotPulse
 
