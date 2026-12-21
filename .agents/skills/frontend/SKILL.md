@@ -70,6 +70,8 @@ commands serve the latest version, which may differ from the pinned one.
   server refuses any other version (`CONTRACTS_MISMATCH`, contracts skill in movalu-ws), and `contractsStore.reportMismatch()` asks once for a reload through
   the confirm dialog, undismissable (dialogs.md). Parse every response
   with its contract schema.
+- **The site will show which alphabet version (an abetka tag) it runs on,** like the contracts
+  version. Decided, not built yet.
 - **Errors are read by code, never by status or message.** Every server error is an `ApiError`
   (contracts' catalog): `src/api/errors.ts` → `toApiError` reads it from a failed request,
   `hasErrorCode` checks one, `errorText` gives the visitor's text from i18n `errors.<code>`
