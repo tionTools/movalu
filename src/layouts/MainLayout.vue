@@ -6,6 +6,7 @@ import AccountMenu from '@/components/account/AccountMenu.vue'
 import LoginDialog from '@/components/dialogs/LoginDialog.vue'
 import SettingsDialog from '@/components/dialogs/SettingsDialog.vue'
 import { useDialog } from '@/composables/useDialog'
+import { useSocketWhileVisible } from '@/composables/useSocketWhileVisible'
 import ConnectionStatus from '@/components/connection/ConnectionStatus.vue'
 import MouseToggle from '@/components/mouse/MouseToggle.vue'
 import OnlineCount from '@/components/presence/OnlineCount.vue'
@@ -20,9 +21,9 @@ const authStore = useAuthStore()
 const { open: openLogin } = useDialog('login')
 const { open: openSettings } = useDialog('settings')
 
-// connect() in setup, not onMounted: child onMounted hooks run before the
-// parent's, so the socket must exist before children mount and attach listeners.
-socketStore.connect()
+// In setup, not onMounted: child onMounted hooks run before the parent's, so in a
+// visible tab the socket must exist before children mount and attach listeners.
+useSocketWhileVisible()
 authStore.fetchMe()
 
 onUnmounted(() => {

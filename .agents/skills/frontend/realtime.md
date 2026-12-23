@@ -9,6 +9,12 @@ Paths are under `src`.
   exists, but events sent before the listener is attached are lost: a feature store must be
   created before the socket connects (a component that uses it mounts whatever the socket's
   state, layout.md). Pattern: `stores/presence.ts`.
+- **The socket lives while the tab is visible** (`composables/useSocketWhileVisible.ts`, called in
+  `MainLayout`): a tab hidden for 60 s calls `pause()`, a visible one connects or calls `resume()`
+  at once, and a tab opened in the background connects when first shown. `paused` is not a failure:
+  `ConnectionStatus` stays hidden until the first attempt after `resume()` ends. What the visitor
+  turned on must survive a pause: in `onDisconnected` keep it when `socketStore.paused`, and tell
+  the server again on the socket's `connect` (`watching` in `stores/mouse.ts`).
 - Emit through `socketStore.socket?.emit(...)`; the socket can be `null`.
 - **What the server knows about the tab** (`ClientInfo`: route, viewport, pointer) lives in
   `stores/client.ts`. The handshake's `auth` is a function that reads it, so every reconnect sends

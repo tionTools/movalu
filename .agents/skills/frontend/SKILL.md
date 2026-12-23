@@ -88,8 +88,8 @@ commands serve the latest version, which may differ from the pinned one.
   `MainLayout`. Where two features share a place, one gives the other a slot
   instead of reading its store. Don't merge features into one state or one
   flow.
-- Only routes under `MainLayout` have a socket: it connects in the layout's setup and disconnects
-  on unmount. Pages under `DefaultLayout` (404) have none.
+- Only routes under `MainLayout` have a socket: it connects in the layout's setup (once the tab is
+  visible, realtime.md) and disconnects on unmount. Pages under `DefaultLayout` (404) have none.
 - `AlphabetLetter` shows vote counts by the user's decision, but the server sends none yet. Don't
   invent counts in the app or rules for what wins: the community decides.
 - `src/components/Votes.vue` sends `vote:cast` for its `target` with `emitWithAck` under a 5 s

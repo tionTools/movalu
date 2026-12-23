@@ -12,6 +12,8 @@ export const useSocketStore = defineStore('socket', () => {
   /** Not connected yet, and socket.io is still trying (it retries without limit until the server refuses). */
   const connecting = ref(false)
   const connectError = ref<string | null>(null)
+  /** Closed on purpose while the tab is hidden; stays true until the first attempt after `resume()` ends. */
+  const paused = ref(false)
 
   const connectedListeners = new Set<(socket: AppSocket) => void>()
   const disconnectedListeners = new Set<() => void>()
@@ -47,6 +49,7 @@ export const useSocketStore = defineStore('socket', () => {
 
     s.on('connect', () => {
       connected.value = true
+      paused.value = false
       connecting.value = false
       connectError.value = null
     })
@@ -58,6 +61,7 @@ export const useSocketStore = defineStore('socket', () => {
     s.on('connect_error', (err) => {
       console.error('Connection error:', err)
       connected.value = false
+      paused.value = false
       connecting.value = s.active
       const refusal = apiErrorSchema.safeParse((err as { data?: unknown }).data)
       if (refusal.success && refusal.data.code === 'CONTRACTS_MISMATCH') {
@@ -75,6 +79,21 @@ export const useSocketStore = defineStore('socket', () => {
     connected.value = false
     connecting.value = false
     connectError.value = null
+    paused.value = false
+  }
+
+  /** Keeps the socket and its listeners for `resume()`. A socket the server refused is left alone. */
+  function pause() {
+    if (!socket.value?.active) return
+    paused.value = true
+    socket.value.disconnect()
+    connecting.value = false
+  }
+
+  function resume() {
+    if (!paused.value || !socket.value || socket.value.active) return
+    connecting.value = true
+    socket.value.connect()
   }
 
   function reconnect() {
@@ -82,6 +101,8 @@ export const useSocketStore = defineStore('socket', () => {
       connect()
       return
     }
+    // `resume()` makes a new handshake anyway.
+    if (paused.value && !socket.value.active) return
     connectError.value = null
     connecting.value = true
     socket.value.disconnect()
@@ -93,10 +114,13 @@ export const useSocketStore = defineStore('socket', () => {
     connected,
     connecting,
     connectError,
+    paused,
     onConnected,
     onDisconnected,
     connect,
     disconnect,
+    pause,
+    resume,
     reconnect,
   }
 })

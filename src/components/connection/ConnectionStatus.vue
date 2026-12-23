@@ -10,7 +10,7 @@ const socketStore = useSocketStore()
 
 <template>
   <div
-    v-if="!socketStore.connected"
+    v-if="!socketStore.connected && !socketStore.paused"
     class="flex items-center gap-1 text-sm"
     data-slot="connection-status"
   >
