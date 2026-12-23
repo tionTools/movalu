@@ -24,7 +24,8 @@ Paths are under `src`.
 - The token lives only in the server's httpOnly `token` cookie; the frontend never sees it.
 - After login or logout, call `socketStore.reconnect()`: the handshake is the only moment the
   cookie reaches the socket server.
-- `presence:online` counts every connection, this tab included; the store keeps
+- `presence:online` counts people, this visitor included (all tabs of an account are one person,
+  every guest tab its own); the store keeps
   `online` as that minus one (others only), since `mouse:snapshot` never has the visitor's own cursor.
 - Everyone connects, guests included (they count as online). **The login state is
   `authStore.authorized`** (boolean), from `GET /me` (200 = logged in with `name`/`avatar`, `UNAUTHORIZED` = guest; `fetchMe()` at start in `MainLayout` and
