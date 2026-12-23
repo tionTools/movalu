@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { watch } from 'vue'
 
-import OnlineCount from '@/components/presence/OnlineCount.vue'
-import { usePresenceStore } from '@/stores/presence'
 import { useSocketStore } from '@/stores/socket'
 
 import MouseToggle from '../MouseToggle.vue'
@@ -11,12 +9,9 @@ import { useMouseStore } from '@/stores/mouse'
 const props = defineProps<{
   cursors: number
   watching: boolean
-  /** Fill the slot with presence's `OnlineCount`, as the header does. */
-  presence: boolean
 }>()
 
 const socketStore = useSocketStore()
-const presenceStore = usePresenceStore()
 const mouseStore = useMouseStore()
 
 // No server here: the button changes the store the way the server's answer would.
@@ -26,7 +21,6 @@ watch(
   () => ({ ...props }),
   () => {
     socketStore.$patch({ connected: true })
-    presenceStore.$patch({ online: 12 })
     mouseStore.$patch({
       watching: props.watching,
       cursors: Array.from({ length: props.cursors }, (_, i) => ({
@@ -42,8 +36,6 @@ watch(
 
 <template>
   <div class="flex p-4">
-    <MouseToggle>
-      <OnlineCount v-if="presence" />
-    </MouseToggle>
+    <MouseToggle />
   </div>
 </template>

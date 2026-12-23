@@ -35,9 +35,8 @@ onUnmounted(() => {
     <AppHeader>
       <template #top-bar>
         <ConnectionStatus />
-        <MouseToggle>
-          <OnlineCount />
-        </MouseToggle>
+        <OnlineCount />
+        <MouseToggle />
         <ThemeToggle />
       </template>
       <template #menu>

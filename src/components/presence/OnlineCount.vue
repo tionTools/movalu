@@ -2,6 +2,7 @@
 import { DotPulse } from '@/components/ui/dot-pulse'
 import { usePresenceStore } from '@/stores/presence'
 import { useSocketStore } from '@/stores/socket'
+import { UsersRound } from '@lucide/vue'
 
 const socketStore = useSocketStore()
 const presenceStore = usePresenceStore()
@@ -14,6 +15,8 @@ const presenceStore = usePresenceStore()
     data-slot="online-count"
   >
     <DotPulse status="online" />
-    <span class="tabular-nums">{{ presenceStore.online ?? 0 }} онлайн</span>
+    <span class="tabular-nums">{{ presenceStore.online ?? 0 }}</span>
+    <span class="sr-only">онлайн</span>
+    <UsersRound size="12" class="text-muted-foreground" aria-hidden="true" />
   </span>
 </template>

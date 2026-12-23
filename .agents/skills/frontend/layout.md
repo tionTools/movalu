@@ -4,7 +4,7 @@
   `grid-cols-[1fr_auto_1fr]` inside `container`, so the menu stays centred whatever the sides hold:
   `#logo` (defaults to `Logo`), `#menu` (in a `<nav>`), `#actions` (the account menu).
 - The whole block is `sticky top-0`: a top bar (`h-8`, the header's `bg-muted`; content through
-  the `#top-bar` slot, right-aligned — `ConnectionStatus`, `MouseToggle` (with `OnlineCount` in its slot) and `ThemeToggle` in `MainLayout`, `sm` buttons to fit the bar) above the
+  the `#top-bar` slot, right-aligned — `ConnectionStatus`, `OnlineCount`, `MouseToggle` and `ThemeToggle` in `MainLayout`, `sm` buttons to fit the bar) above the
   header (`h-16`). Scrolling down moves the block up by the bar's height (`-translate-y-8`), so the
   header stays pinned; scrolling up or reaching the top brings the bar back. Only `transform` moves
   (no layout shift), animated under `motion-safe:` only. The bar's height and the translate change
@@ -18,12 +18,11 @@
     `DotPulse`, `офлайн` and a reconnect button that shows `loading` while
     `socketStore.connecting` (socket.io retries on its own without limit, so it spins until the
     server answers or refuses).
-  - `components/presence/OnlineCount.vue` (presence): `DotPulse` and `N онлайн`.
-  - `components/mouse/MouseToggle.vue` (cursors): its slot (the header puts `OnlineCount` there)
-    while not watching, the cursors' avatars instead while watching (at most 7, the rest as `+N`;
-    the site-wide count would mislead then: the cursors are only your page), and an icon `Button`
-    (`aria-pressed`, `MousePointer2` / `MousePointer2Off`). Presence off: only the button. Cursors
-    off: `MainLayout` shows `OnlineCount` alone.
+  - `components/presence/OnlineCount.vue` (presence): `DotPulse`, the number, `онлайн` for
+    screen readers only (`sr-only`) and a muted `UsersRound` icon (`aria-hidden`).
+  - `components/mouse/MouseToggle.vue` (cursors): while watching, the cursors' avatars (at most 7,
+    the rest as `+N`; only your page), then an icon `Button` (`aria-pressed`, `MousePointer2` /
+    `MousePointer2Off`). It sits next to `OnlineCount`, not in it: either feature goes away alone.
 
   Stories `Features/ConnectionStatus`, `Features/OnlineCount`, `Features/MouseToggle` set the
   stores with `watch` on their props, not `watchEffect`, which would track the patched state and

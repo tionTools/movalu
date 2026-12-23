@@ -86,8 +86,7 @@ commands serve the latest version, which may differ from the pinned one.
   (`components/mouse/`: components and stories) and its store in `src/stores/` with all stores
   (`stores/mouse.ts`), so removing it is deleting the folder, the store and its lines in
   `MainLayout`. Where two features share a place, one gives the other a slot
-  instead of reading its store: `MouseToggle` shows its slot (presence's `OnlineCount`) while not
-  watching and its avatars while watching (layout.md). Don't merge features into one state or one
+  instead of reading its store. Don't merge features into one state or one
   flow.
 - Only routes under `MainLayout` have a socket: it connects in the layout's setup and disconnects
   on unmount. Pages under `DefaultLayout` (404) have none.
