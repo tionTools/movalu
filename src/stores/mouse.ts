@@ -1,5 +1,6 @@
 import { ref, watch } from 'vue'
 import { defineStore } from 'pinia'
+import { useTimeoutFn } from '@vueuse/core'
 import { mousePositionSchema } from '@movalution/contracts'
 import type {
   Cursor,
@@ -17,10 +18,15 @@ export function cursorColorKey(cursor: Cursor) {
   return cursor.profile?.colorKey ?? cursor.id
 }
 
+const SENDING_IDLE_MS = 1_000
+
 export const useMouseStore = defineStore('mouse', () => {
   const socketStore = useSocketStore()
   const cursors = ref<Cursor[]>([])
   const watching = ref(false)
+  const { isPending: sending, start: markSending } = useTimeoutFn(() => {}, SENDING_IDLE_MS, {
+    immediate: false,
+  })
   // The server sends a newcomer's profile just before its first move.
   const pendingProfiles = new Map<KeyUser, PublicProfile>()
 
@@ -87,6 +93,7 @@ export const useMouseStore = defineStore('mouse', () => {
 
   function move(position: MousePosition) {
     socketStore.socket?.emit('mouse:move', position)
+    markSending()
   }
 
   function subscribe() {
@@ -108,5 +115,5 @@ export const useMouseStore = defineStore('mouse', () => {
     }
   }
 
-  return { cursors, watching, move, subscribe, unsubscribe, toggle }
+  return { cursors, watching, sending, move, subscribe, unsubscribe, toggle }
 })

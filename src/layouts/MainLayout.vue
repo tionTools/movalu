@@ -12,12 +12,14 @@ import MouseToggle from '@/components/mouse/MouseToggle.vue'
 import OnlineCount from '@/components/presence/OnlineCount.vue'
 import { onUnmounted } from 'vue'
 import { useAuthStore } from '@/stores/auth'
+import { useMouseStore } from '@/stores/mouse'
 import { useSocketStore } from '@/stores/socket'
 import MouseObserve from '@/components/mouse/MouseObserve.vue'
 
 const menu = ['Alphabet', 'Manifesto', 'Stats']
 const socketStore = useSocketStore()
 const authStore = useAuthStore()
+const mouseStore = useMouseStore()
 const { open: openLogin } = useDialog('login')
 const { open: openSettings } = useDialog('settings')
 
@@ -36,7 +38,7 @@ onUnmounted(() => {
     <AppHeader>
       <template #top-bar>
         <ConnectionStatus />
-        <OnlineCount />
+        <OnlineCount :pulse="mouseStore.sending" />
         <MouseToggle />
         <ThemeToggle />
       </template>

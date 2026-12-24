@@ -6,7 +6,7 @@ import { useSocketStore } from '@/stores/socket'
 
 import OnlineCount from '../OnlineCount.vue'
 
-const props = defineProps<{ online: number }>()
+const props = defineProps<{ online: number; pulse: boolean }>()
 
 const socketStore = useSocketStore()
 const presenceStore = usePresenceStore()
@@ -23,6 +23,6 @@ watch(
 
 <template>
   <div class="flex p-4">
-    <OnlineCount />
+    <OnlineCount :pulse="pulse" />
   </div>
 </template>

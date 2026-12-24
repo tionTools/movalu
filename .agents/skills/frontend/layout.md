@@ -18,8 +18,10 @@
     paused — a red `DotPulse`, `офлайн` and a reconnect button that shows `loading` while
     `socketStore.connecting` (socket.io retries on its own without limit, so it spins until the
     server answers or refuses).
-  - `components/presence/OnlineCount.vue` (presence): `DotPulse`, the number, `онлайн` for
-    screen readers only (`sr-only`) and a muted `UsersRound` icon (`aria-hidden`).
+  - `components/presence/OnlineCount.vue` (presence): a green `DotPulse`, the number, `онлайн`
+    for screen readers only (`sr-only`) and a muted `UsersRound` icon (`aria-hidden`). The dot is
+    still while connected and pulses only while this visitor's cursor is being sent: `MainLayout`
+    passes `mouseStore.sending` as `pulse`, so presence knows nothing of cursors.
   - `components/mouse/MouseToggle.vue` (cursors): while watching, the cursors' avatars (at most 7,
     the rest as `+N`; only your page), then an icon `Button` (`aria-pressed`, `MousePointer2` /
     `MousePointer2Off`). It sits next to `OnlineCount`, not in it: either feature goes away alone.

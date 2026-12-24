@@ -4,6 +4,8 @@ import { usePresenceStore } from '@/stores/presence'
 import { useSocketStore } from '@/stores/socket'
 import { UsersRound } from '@lucide/vue'
 
+defineProps<{ pulse?: boolean }>()
+
 const socketStore = useSocketStore()
 const presenceStore = usePresenceStore()
 </script>
@@ -14,7 +16,7 @@ const presenceStore = usePresenceStore()
     class="flex items-center gap-1.5 px-1 text-sm"
     data-slot="online-count"
   >
-    <DotPulse status="online" />
+    <DotPulse status="online" :pulse="pulse" />
     <span class="tabular-nums">{{ presenceStore.online ?? 0 }}</span>
     <span class="sr-only">онлайн</span>
     <UsersRound size="12" class="text-muted-foreground" aria-hidden="true" />
