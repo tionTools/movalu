@@ -87,13 +87,18 @@ const REPO = 'https://github.com/tionTools/movalu'
         next time. Expires after a year.
       </li>
     </ul>
-    <p>Google sets its own cookies when you use its sign-in button; see Google's privacy policy.</p>
+    <p>
+      Google sets its own cookies when you use its sign-in button; see Google's privacy policy.
+      Cloudflare may set its own when it checks your browser, to remember that you passed.
+    </p>
     <p>We use no analytics, advertising or tracking cookies.</p>
 
     <h2>Sharing</h2>
     <p>
-      We do not sell, rent or share your data with anyone. It is used only to run Movalution. The
-      only third party involved is Google, for signing in.
+      We do not sell or rent your data. It is used only to run Movalution. Two other companies are
+      involved: Google, for signing in, and Cloudflare, which protects the site. Traffic between you
+      and the site passes through Cloudflare, so it sees your IP address. During an attack it may
+      also check your browser before letting you in.
     </p>
 
     <h2>Retention and your choices</h2>
