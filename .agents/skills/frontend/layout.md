@@ -14,8 +14,8 @@
   mounted whatever the socket's state** (it hides inside, never behind a parent's `v-if
   connected`): its store attaches socket listeners in setup, and created after the connection it
   misses the first broadcast (`presence:online`).
-  - `components/connection/ConnectionStatus.vue` (the socket): only while not connected and not paused — a red
-    `DotPulse`, `офлайн` and a reconnect button that shows `loading` while
+  - `components/connection/ConnectionStatus.vue` (the socket): only while not connected and not
+    paused — a red `DotPulse`, `офлайн` and a reconnect button that shows `loading` while
     `socketStore.connecting` (socket.io retries on its own without limit, so it spins until the
     server answers or refuses).
   - `components/presence/OnlineCount.vue` (presence): `DotPulse`, the number, `онлайн` for

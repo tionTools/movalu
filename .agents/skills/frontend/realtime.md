@@ -10,8 +10,9 @@ Paths are under `src`.
   created before the socket connects (a component that uses it mounts whatever the socket's
   state, layout.md). Pattern: `stores/presence.ts`.
 - **The socket lives while the tab is visible** (`composables/useSocketWhileVisible.ts`, called in
-  `MainLayout`): a tab hidden for 60 s calls `pause()`, a visible one connects or calls `resume()`
-  at once, and a tab opened in the background connects when first shown. `paused` is not a failure:
+  `MainLayout`): a tab hidden for `HIDDEN_MS` calls `pause()`, a visible one connects or calls
+  `resume()` at once, and a tab opened in the background connects when first shown. Once connected
+  after a pause it calls `fetchMe()`: another tab may have logged in or out. `paused` is not a failure:
   `ConnectionStatus` stays hidden until the first attempt after `resume()` ends. What the visitor
   turned on must survive a pause: in `onDisconnected` keep it when `socketStore.paused`, and tell
   the server again on the socket's `connect` (`watching` in `stores/mouse.ts`).
@@ -30,12 +31,12 @@ Paths are under `src`.
 - The token lives only in the server's httpOnly `token` cookie; the frontend never sees it.
 - After login or logout, call `socketStore.reconnect()`: the handshake is the only moment the
   cookie reaches the socket server.
-- `presence:online` counts people, this visitor included (all tabs of an account are one person,
-  every guest tab its own); the store keeps
-  `online` as that minus one (others only), since `mouse:snapshot` never has the visitor's own cursor.
+- `presence:online` counts people, this visitor included (server skill, "Online counts people");
+  the store keeps `online` as that minus one (others only), since `mouse:snapshot` never has the
+  visitor's own cursor.
 - Everyone connects, guests included (they count as online). **The login state is
-  `authStore.authorized`** (boolean), from `GET /me` (200 = logged in with `name`/`avatar`, `UNAUTHORIZED` = guest; `fetchMe()` at start in `MainLayout` and
-  after a login; cleared on logout; also gives `name` and `avatar` for the account menu).
+  `authStore.authorized`** (boolean), from `GET /me` (200 = logged in with `name`/`avatar`, `UNAUTHORIZED` = guest; `fetchMe()` at start in `MainLayout`,
+  after a login and after a pause; cleared on logout and by `UNAUTHORIZED`, never by another error; also gives `name` and `avatar` for the account menu).
   `authStore.checking` is true only until the first `/me` settles (answer or error) — never inferred from the socket connecting. A connection error lands in
   `connectError` once the client stops retrying.
 - Login goes through `LoginDialog`: `GoogleSignIn` (`components/auth`) renders Google's button
@@ -49,4 +50,5 @@ Paths are under `src`.
   it takes a while and may fail. A **delivery feature** (not built) will bring such failures to the
   author over the socket: its own isolated store that registers a pending action and waits for the
   answer. Its design is to be discussed when it is built.
-- Ask before building on any notion of user identity — the server identifies users by `socket.id`.
+- Ask before building on any notion of user identity — the server identifies
+  users by `socket.id`, except that the online count uses the account.

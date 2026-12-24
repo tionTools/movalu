@@ -29,8 +29,8 @@ export const useAuthStore = defineStore('auth', () => {
       const res = await api.get('me')
       setAccount(meResponseSchema.parse(res.data))
     } catch (e) {
-      clearAccount()
-      if (!hasErrorCode(e, 'UNAUTHORIZED')) error.value = errorText(toApiError(e))
+      if (hasErrorCode(e, 'UNAUTHORIZED')) clearAccount()
+      else error.value = errorText(toApiError(e))
     } finally {
       checking.value = false
     }
