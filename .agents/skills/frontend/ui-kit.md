@@ -144,7 +144,9 @@ Decorative (`aria-hidden`): the text beside it states the status. Story: `UI/Dot
 ## VisitorTag and RemoteCursor
 
 - `src/components/ui/visitor-tag/` — a visitor as a pill: their `Avatar`, a `label` (falls back to
-  the id) and an optional muted `detail` (the masked email). Not a badge.
+  the id) and an optional muted `detail` (the masked email or IP). `detail` is always whole: it tells
+  apart people with the same name. A long name is cut before its last letters, in CSS.
+  Not a badge.
 - `src/components/ui/remote-cursor/` — another visitor's cursor: `MousePointer2` (the icon of the
   `MouseToggle` button) filled with the visitor's `--avatar-*` colour, their `VisitorTag` always
   below it. Positioning stays with the caller (`components/mouse/MouseObserve.vue`).
