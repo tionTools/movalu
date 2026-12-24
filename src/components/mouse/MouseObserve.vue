@@ -5,12 +5,19 @@ import { RemoteCursor } from '@/components/ui/remote-cursor'
 import { useI18n } from 'vue-i18n'
 import { cursorColorKey, useMouseStore } from '@/stores/mouse'
 import { useSocketStore } from '@/stores/socket'
+import type { PublicProfile } from '@movalution/contracts'
 
 const socketStore = useSocketStore()
 const mouseStore = useMouseStore()
 const { t } = useI18n()
 
 const isConnected = computed(() => socketStore.connected && mouseStore.watching)
+
+function visitorTag(profile: PublicProfile) {
+  return 'ipMask' in profile
+    ? { label: t('cursors.guest'), detail: profile.ipMask }
+    : { label: profile.name, detail: profile.emailMask }
+}
 
 const windowFocus = useWindowFocus()
 const { x, y } = useMouse({ touch: false })
@@ -34,8 +41,7 @@ watch([x, y], throttleFn)
         v-for="cursor in mouseStore.cursors"
         :id="cursorColorKey(cursor)"
         :key="cursor.id"
-        :label="cursor.profile?.name ?? t('cursors.guest')"
-        :detail="cursor.profile?.emailMask"
+        v-bind="visitorTag(cursor.profile)"
         class="cursor-dot"
         :style="{
           transform: `translate3d(${cursor.position.x}px, ${cursor.position.y}px, 0)`,

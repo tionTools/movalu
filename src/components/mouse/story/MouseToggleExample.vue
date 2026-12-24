@@ -26,7 +26,7 @@ watch(
       cursors: Array.from({ length: props.cursors }, (_, i) => ({
         id: `visitor-${i + 1}`,
         position: { x: 0, y: 0 },
-        profile: null,
+        profile: { ipMask: '93.184.*.*' },
       })),
     })
   },

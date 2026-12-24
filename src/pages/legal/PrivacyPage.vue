@@ -5,7 +5,7 @@ const REPO = 'https://github.com/tionTools/movalu'
 </script>
 
 <template>
-  <LegalArticle title="Privacy Policy" updated="2026-12-20">
+  <LegalArticle title="Privacy Policy" updated="2026-12-24">
     <p>
       Movalution is an open-source, community-driven project exploring a Latin alphabet for
       Ukrainian. This policy explains what data the website collects, why, and what happens to it.
@@ -18,7 +18,9 @@ const REPO = 'https://github.com/tionTools/movalu'
       <li>
         <strong>Your connection's IP address</strong> is held in the server's memory for as long as
         you are connected and appears in its technical logs. It is used only to run the connection
-        and protect the service.
+        and protect the service. While you are not signed in, visitors who choose to see cursors see
+        a masked form of it (like <code>93.184.*.*</code>) next to yours, to tell guests apart; the
+        full address is never shown.
       </li>
       <li>
         <strong>Your mouse cursor position</strong> on the page is shared live with other visitors

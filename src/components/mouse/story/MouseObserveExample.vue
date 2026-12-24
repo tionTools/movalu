@@ -43,7 +43,9 @@ watchEffect(() => {
       (_, i): Cursor => ({
         id: `visitor-${i + 1}`,
         position: place(i, 0),
-        profile: NAMES[i % 2 === 0 ? i / 2 : -1] ?? null,
+        profile: NAMES[i % 2 === 0 ? i / 2 : -1] ?? {
+          ipMask: i % 4 === 1 ? '93.184.*.*' : '2a02:2f0:…',
+        },
       }),
     ),
   })

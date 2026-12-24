@@ -28,8 +28,8 @@ importers:
         specifier: ^1.83.0
         version: 1.83.0(vue@3.6.0-rc.20(typescript@6.0.3))
       '@movalution/contracts':
-        specifier: ^1.0.17
-        version: 1.0.17(zod@4.4.3)
+        specifier: ^1.0.18
+        version: 1.0.18(zod@4.4.3)
       '@vueuse/core':
         specifier: ^15.1.0
         version: 15.1.0(vue@3.6.0-rc.20(typescript@6.0.3))
@@ -606,8 +606,8 @@ packages:
     peerDependencies:
       vue: '*'
 
-  '@movalution/contracts@1.0.17':
-    resolution: {integrity: sha512-ah6LDimTVVMQ82ekv3UE4AF7SUnCp+jG0jhxkMIjlJ9eSfssnkaHveUSWAg2K7GqJsVdejtWI6XFohDu5RAieQ==, tarball: https://npm.pkg.github.com/download/@movalution/contracts/1.0.17/3adc02da07218b61588c30f3d19c62296393ad0c}
+  '@movalution/contracts@1.0.18':
+    resolution: {integrity: sha512-mw0rA27J6Mq1rzMl/BUDHrH+Og8Be9EZwADMfC1i3/uvIAa+yZWf3r93CFVFnx89szrLML6+76tcauFfR8PheA==, tarball: https://npm.pkg.github.com/download/@movalution/contracts/1.0.18/bd6b93b8650f4be992e894804ebffa2fd638655e}
     peerDependencies:
       zod: ^4.0.0
 
@@ -3635,7 +3635,7 @@ snapshots:
     dependencies:
       vue: 3.6.0-rc.20(typescript@6.0.3)
 
-  '@movalution/contracts@1.0.17(zod@4.4.3)':
+  '@movalution/contracts@1.0.18(zod@4.4.3)':
     dependencies:
       zod: 4.4.3
 

@@ -16,10 +16,11 @@ Paths are under `src`.
   (`stores/mouse.ts`): the account's `colorKey`, or the connection id for a guest.
   `MouseToggle`'s avatars and the account menu (`MeResponse.colorKey`) use the same key, so a logged-in visitor has one
   colour in every tab, session and place. The tag shows the profile's name and, muted, the masked
-  email; a guest is `cursors.guest` ("Гість").
+  email; a guest is `cursors.guest` ("Гість") with their masked IP (`ipMask`, masked by the server).
 - Whose a cursor is comes from `mouse:snapshot` and `mouse:profile` (a newcomer's profile arrives
   just before its first `mouse:moved`, so the store keeps it until the cursor appears; a name
-  change arrives the same way). `mouse:moved` carries the position alone.
+  change arrives the same way). `mouse:moved` carries the position alone; one without a known
+  profile is a late move from the page just left and is dropped.
 - `MouseObserve` clips the cursors to its own box (`relative overflow-clip`), so whoever wraps it
   gives it the page's height (`min-h-screen` in `MainLayout` and the story), or they vanish.
 - Story: `Features/MouseObserve` (`components/mouse/story/`) fakes the socket by `$patch`ing the

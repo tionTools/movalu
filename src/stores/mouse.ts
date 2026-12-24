@@ -14,8 +14,8 @@ import type {
 import { useClientStore } from '@/stores/client'
 import { useSocketStore } from '@/stores/socket'
 
-export function cursorColorKey(cursor: Cursor) {
-  return cursor.profile?.colorKey ?? cursor.id
+export function cursorColorKey({ id, profile }: Cursor) {
+  return 'colorKey' in profile ? profile.colorKey : id
 }
 
 const SENDING_IDLE_MS = 1_000
@@ -52,10 +52,14 @@ export const useMouseStore = defineStore('mouse', () => {
     const cursor = cursors.value.find((c) => c.id === id)
     if (cursor) {
       cursor.position = result.data
-    } else {
-      cursors.value.push({ id, position: result.data, profile: pendingProfiles.get(id) ?? null })
-      pendingProfiles.delete(id)
+      return
     }
+
+    const profile = pendingProfiles.get(id)
+    // No profile: a late move from the page we just left.
+    if (!profile) return
+    cursors.value.push({ id, position: result.data, profile })
+    pendingProfiles.delete(id)
   }
 
   function handleLeft({ id }: CursorLeft) {
