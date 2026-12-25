@@ -5,7 +5,7 @@ const REPO = 'https://github.com/tionTools/movalu'
 </script>
 
 <template>
-  <LegalArticle title="Terms of Service" updated="2026-12-18">
+  <LegalArticle title="Terms of Service" updated="2026-12-25">
     <p>
       Movalution is an open-source, community-driven project exploring a Latin alphabet for
       Ukrainian. By using the website you agree to these terms. They are short on purpose.
@@ -48,7 +48,8 @@ const REPO = 'https://github.com/tionTools/movalu'
     <h2>Source code</h2>
     <p>
       The website's code is public: <a :href="REPO" rel="noopener">{{ REPO }}</a
-      >.
+      >. You may use it under the
+      <a :href="`${REPO}/blob/main/LICENSE`" rel="noopener">MIT License</a>.
     </p>
 
     <h2>Changes and contact</h2>
