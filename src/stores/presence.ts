@@ -17,7 +17,7 @@ export const usePresenceStore = defineStore('presence', () => {
   })
 
   socketStore.onDisconnected(() => {
-    online.value = null
+    if (!socketStore.renewing) online.value = null
   })
 
   return { online, isReady }

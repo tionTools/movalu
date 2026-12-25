@@ -11,7 +11,7 @@ const socketStore = useSocketStore()
 const mouseStore = useMouseStore()
 const { t } = useI18n()
 
-const isConnected = computed(() => socketStore.connected && mouseStore.watching)
+const isShown = computed(() => socketStore.online && mouseStore.watching)
 
 function visitorTag(profile: PublicProfile) {
   return 'ipMask' in profile
@@ -36,7 +36,7 @@ watch([x, y], throttleFn)
   <div class="relative overflow-clip">
     <slot />
 
-    <template v-if="isConnected">
+    <template v-if="isShown">
       <RemoteCursor
         v-for="cursor in mouseStore.cursors"
         :id="cursorColorKey(cursor)"

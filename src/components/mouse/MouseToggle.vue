@@ -20,11 +20,7 @@ const rest = computed(() => mouseStore.cursors.length - shown.value.length)
 </script>
 
 <template>
-  <div
-    v-if="socketStore.connected"
-    class="flex items-center gap-1 text-sm"
-    data-slot="mouse-toggle"
-  >
+  <div v-if="socketStore.online" class="flex items-center gap-1 text-sm" data-slot="mouse-toggle">
     <span v-if="mouseStore.watching" class="flex items-center px-1">
       <span class="flex -space-x-1">
         <Avatar v-for="cursor in shown" :id="cursorColorKey(cursor)" :key="cursor.id" />

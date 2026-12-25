@@ -12,7 +12,7 @@ const presenceStore = usePresenceStore()
 
 <template>
   <span
-    v-if="socketStore.connected"
+    v-if="socketStore.online"
     class="flex items-center gap-1.5 px-1 text-sm"
     data-slot="online-count"
   >

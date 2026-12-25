@@ -30,7 +30,11 @@ Paths are under `src`.
 
 - The token lives only in the server's httpOnly `token` cookie; the frontend never sees it.
 - After login or logout, call `socketStore.reconnect()`: the handshake is the only moment the
-  cookie reaches the socket server.
+  cookie reaches the socket server. From a working connection this is a renewal, not a failure:
+  `renewing` is true until the first attempt ends, and nothing may flicker or reset meanwhile. Show or
+  hide by `socketStore.online` (connected or renewing), keep the state in `onDisconnected` when
+  `renewing`, and tell the server again on `connect`. `connected` is only for what needs the server
+  right now (the voting buttons).
 - `presence:online` counts people, this visitor included (server skill, "Online counts people");
   the store keeps `online` as that minus one (others only), since `mouse:snapshot` never has the
   visitor's own cursor.

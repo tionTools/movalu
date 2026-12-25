@@ -71,7 +71,7 @@ export const useMouseStore = defineStore('mouse', () => {
   }
 
   socketStore.onConnected((socket) => {
-    // Still watching on connect means the tab was paused: the server knows nothing of the old socket.
+    // Still watching on connect means a pause or a renewal: the server knows nothing of the old socket.
     socket.on('connect', () => {
       if (watching.value) subscribe()
     })
@@ -91,6 +91,7 @@ export const useMouseStore = defineStore('mouse', () => {
   )
 
   socketStore.onDisconnected(() => {
+    if (socketStore.renewing) return
     cursors.value = []
     if (!socketStore.paused) watching.value = false
   })

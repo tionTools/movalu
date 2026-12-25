@@ -1,4 +1,4 @@
-import { ref, shallowRef } from 'vue'
+import { computed, ref, shallowRef } from 'vue'
 import { defineStore } from 'pinia'
 import { io } from 'socket.io-client'
 import type { AppSocket } from '@/types/socket'
@@ -14,6 +14,10 @@ export const useSocketStore = defineStore('socket', () => {
   const connectError = ref<string | null>(null)
   /** Closed on purpose while the tab is hidden; stays true until the first attempt after `resume()` ends. */
   const paused = ref(false)
+  /** Reconnecting on purpose from a working connection; true until the first attempt ends. */
+  const renewing = ref(false)
+  /** What the visitor sees as connected: a renewal does not count as a break. */
+  const online = computed(() => connected.value || renewing.value)
 
   const connectedListeners = new Set<(socket: AppSocket) => void>()
   const disconnectedListeners = new Set<() => void>()
@@ -50,6 +54,7 @@ export const useSocketStore = defineStore('socket', () => {
     s.on('connect', () => {
       connected.value = true
       paused.value = false
+      renewing.value = false
       connecting.value = false
       connectError.value = null
     })
@@ -62,6 +67,7 @@ export const useSocketStore = defineStore('socket', () => {
       console.error('Connection error:', err)
       connected.value = false
       paused.value = false
+      renewing.value = false
       connecting.value = s.active
       const refusal = apiErrorSchema.safeParse((err as { data?: unknown }).data)
       if (refusal.success && refusal.data.code === 'CONTRACTS_MISMATCH') {
@@ -80,12 +86,14 @@ export const useSocketStore = defineStore('socket', () => {
     connecting.value = false
     connectError.value = null
     paused.value = false
+    renewing.value = false
   }
 
   /** Keeps the socket and its listeners for `resume()`. A socket the server refused is left alone. */
   function pause() {
     if (!socket.value?.active) return
     paused.value = true
+    renewing.value = false
     socket.value.disconnect()
     connecting.value = false
   }
@@ -105,6 +113,7 @@ export const useSocketStore = defineStore('socket', () => {
     if (paused.value && !socket.value.active) return
     connectError.value = null
     connecting.value = true
+    renewing.value = online.value
     socket.value.disconnect()
     socket.value.connect()
   }
@@ -115,6 +124,8 @@ export const useSocketStore = defineStore('socket', () => {
     connecting,
     connectError,
     paused,
+    renewing,
+    online,
     onConnected,
     onDisconnected,
     connect,
